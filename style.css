@@ -275,6 +275,137 @@ button.btn:hover {
   margin: 18px 0;
 }
 
+/* EXHAUST EVERY AVENUE */
+
+.pathways-section {
+  background: #ffffff;
+}
+
+.pathways-container {
+  max-width: 900px;
+  margin: 30px auto 0;
+  background: #f4f5f8;
+  border: 1px solid #dce0e8;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(25, 35, 55, 0.05);
+}
+
+.pathway-intro {
+  margin-bottom: 28px;
+}
+
+.pathway-intro h3 {
+  color: #20283b;
+  font-size: 1.45rem;
+  margin: 0 0 8px;
+}
+
+.pathway-intro p {
+  color: #596274;
+  margin: 0;
+}
+
+#pathway-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.pathway-question {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pathway-question label {
+  color: #20283b;
+  font-weight: 700;
+}
+
+.pathway-question select {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 13px;
+  border: 1px solid #c9ced8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #252936;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pathway-question select:focus {
+  outline: 2px solid #526d98;
+  outline-offset: 2px;
+  border-color: #526d98;
+}
+
+#pathway-form .btn {
+  justify-self: start;
+  margin-top: 2px;
+}
+
+#pathway-results {
+  margin-top: 35px;
+  scroll-margin-top: 25px;
+}
+
+#pathway-results h3 {
+  color: #20283b;
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+#pathway-results h4 {
+  color: #344b70;
+  font-size: 1.12rem;
+  margin: 28px 0 12px;
+}
+
+#pathway-results > p {
+  color: #596274;
+}
+
+.pathway-card {
+  background: #ffffff;
+  border: 1px solid #dce0e8;
+  border-left: 4px solid #526d98;
+  border-radius: 9px;
+  padding: 20px;
+  margin: 14px 0;
+  box-shadow: 0 2px 7px rgba(25, 35, 55, 0.04);
+}
+
+.pathway-card h4 {
+  color: #20283b !important;
+  margin: 0 0 8px !important;
+}
+
+.pathway-card p {
+  margin: 0;
+}
+
+#pathway-results .resource-card {
+  margin: 15px 0;
+}
+
+#pathway-results .notice {
+  border-radius: 7px;
+  margin-top: 28px;
+}
+
+#pathway-results .notice h4 {
+  margin-top: 0;
+  color: #344b70;
+}
+
+#pathway-results .notice p:last-child {
+  margin-bottom: 0;
+}
+
+/* AFFORDABILITY CALCULATOR */
+
 .calculator-section {
   background: #ffffff;
 }
@@ -341,6 +472,8 @@ footer p {
   margin: 0;
 }
 
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 650px) {
   header h1 {
     font-size: 1.7rem;
@@ -365,5 +498,18 @@ footer p {
 
   .assessment-container {
     padding: 18px;
+  }
+
+  .pathways-container {
+    padding: 18px;
+  }
+
+  #pathway-form .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pathway-card {
+    padding: 16px;
   }
 }

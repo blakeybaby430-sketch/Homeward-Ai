@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
+  // Household and individual support filters
   const audienceGroups = {
     families: [
       "sacramento-211",
@@ -23,44 +24,89 @@ document.addEventListener("DOMContentLoaded", function () {
       "calworks-housing-support",
       "next-move-family-shelter",
       "cada-affordable-housing",
-      "shra-affordable-rentals"
+      "shra-affordable-rentals",
+      "voa-family-transitional-housing",
+      "shelter-inc-deposit-assistance",
+      "united-way-housing-navigation",
+      "weave-safehouse",
+      "my-sisters-house",
+      "sacramento-family-justice-center"
     ],
+
     disability: [
       "sacramento-211",
       "shelter-plus-care",
       "ril-accessible-housing"
     ],
+
     noIncome: [
-      "sacramento-general-assistance"
+      "sacramento-general-assistance",
+      "sacramento-211",
+      "calworks-homeless-assistance",
+      "calworks-housing-support",
+      "community-resource-project-heap",
+      "salvation-army-utility-rental",
+      "shelter-inc-deposit-assistance"
+    ],
+
+    survivors: [
+      "weave-safehouse",
+      "my-sisters-house",
+      "sacramento-family-justice-center",
+      "sacramento-211"
     ]
   };
 
+  // What kind of assistance is someone looking for?
   const needGroups = {
     emergency: [
       "sacramento-211",
-      "next-move-family-shelter"
+      "next-move-family-shelter",
+      "weave-safehouse",
+      "my-sisters-house",
+      "sacramento-family-justice-center",
+      "voa-family-transitional-housing"
     ],
+
     permanent: [
       "shra-waitlists",
       "shelter-plus-care",
       "cada-affordable-housing",
-      "shra-affordable-rentals"
+      "shra-affordable-rentals",
+      "shelter-inc-deposit-assistance",
+      "united-way-housing-navigation",
+      "voa-family-transitional-housing",
+      "weave-safehouse",
+      "my-sisters-house"
     ],
+
     moveIn: [
       "sacramento-211",
       "calworks-homeless-assistance",
-      "calworks-housing-support"
+      "calworks-housing-support",
+      "shelter-inc-deposit-assistance",
+      "united-way-housing-navigation",
+      "sacramento-family-justice-center",
+      "salvation-army-utility-rental"
     ],
+
     utilities: [
       "sacramento-211",
-      "calworks-housing-support"
+      "calworks-housing-support",
+      "community-resource-project-heap",
+      "salvation-army-utility-rental",
+      "sacramento-family-justice-center"
     ],
+
     transportation: [
       "sacramento-211"
     ],
+
     tenant: [
       "sacramento-211",
-      "renters-helpline"
+      "renters-helpline",
+      "legal-services-northern-california",
+      "unlawful-detainer-advisory-clinic"
     ]
   };
 
@@ -82,9 +128,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     wrapper.append(label, select);
-    return { wrapper: wrapper, select: select };
+
+    return {
+      wrapper: wrapper,
+      select: select
+    };
   }
 
+  // Household filter
   const audienceFilter = createFilter(
     "Who are you looking for help for?",
     "resource-audience",
@@ -92,7 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
       ["all", "All households and needs"],
       ["families", "Families with children"],
       ["disability", "Disability & accessible housing"],
-      ["noIncome", "No-income financial support"]
+      ["noIncome", "No-income financial support"],
+      ["survivors", "Survivors of domestic violence or abuse"]
     ]
   );
 
@@ -101,6 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
     audienceFilter.wrapper
   );
 
+  // Assistance type filter
   const needFilter = createFilter(
     "What kind of help do you need?",
     "resource-need",
@@ -229,7 +282,8 @@ document.addEventListener("DOMContentLoaded", function () {
         resource.description,
         resource.whoItMayHelp,
         resource.howToAccess,
-        resource.status
+        resource.status,
+        resource.availabilityNote
       ].join(" ").toLowerCase();
 
       const matchesSearch = searchableText.includes(searchTerm);
@@ -275,6 +329,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Automatically build category choices from the database
   const categories = [...new Set(
     housingResources.map(function (resource) {
       return resource.category;

@@ -5,9 +5,15 @@
   if (!container) return;
 
   const resourceList =
-    typeof resources !== "undefined" && Array.isArray(resources)
-      ? resources
+    typeof housingResources !== "undefined" && Array.isArray(housingResources)
+      ? housingResources
       : [];
+
+  if (resourceList.length === 0) {
+    container.textContent =
+      "The housing resource directory could not be loaded. Please refresh the page or check the resource files.";
+    return;
+  }
 
   container.innerHTML = `
     <div class="pathway-intro">
@@ -206,9 +212,7 @@
     card.appendChild(makeElement("h4", "", resource.name));
 
     if (resource.category) {
-      card.appendChild(
-        makeElement("p", "resource-category", resource.category)
-      );
+      card.appendChild(makeElement("p", "resource-category", resource.category));
     }
 
     if (resource.description) {
@@ -228,9 +232,7 @@
     }
 
     if (resource.phone) {
-      card.appendChild(
-        makeElement("p", "", "Contact: " + resource.phone)
-      );
+      card.appendChild(makeElement("p", "", "Contact: " + resource.phone));
     }
 
     if (resource.status) {
@@ -240,9 +242,7 @@
     }
 
     if (resource.availabilityNote) {
-      card.appendChild(
-        makeElement("p", "", resource.availabilityNote)
-      );
+      card.appendChild(makeElement("p", "", resource.availabilityNote));
     }
 
     if (resource.applicationUrl) {
@@ -316,10 +316,6 @@
       ]);
     }
 
-    if (barrier === "disability") {
-      addUnique(selectedResources, resourceGroups.disability);
-    }
-
     const matchedResources = resourceList.filter(function (resource) {
       return selectedResources.has(resource.id);
     });
@@ -357,11 +353,7 @@
     );
 
     results.appendChild(
-      makeElement(
-        "h4",
-        "",
-        matchedResources.length + " matching resource listings"
-      )
+      makeElement("h4", "", matchedResources.length + " matching resource listings")
     );
 
     if (matchedResources.length) {
@@ -387,9 +379,7 @@
     });
 
     const reminders = makeElement("div", "notice");
-    reminders.appendChild(
-      makeElement("h4", "", "Important next steps")
-    );
+    reminders.appendChild(makeElement("h4", "", "Important next steps"));
     reminders.appendChild(
       makeElement(
         "p",

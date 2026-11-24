@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       id: "needs",
       title: "What kind of help do you need?",
-      description: "You can select more than one.",
+      description: "Select every option that applies.",
       multiple: true,
       options: [
         { value: "shelter", label: "Emergency shelter or a safe place tonight." },
@@ -83,11 +83,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const answers = {};
   let currentQuestion = 0;
 
-  function makeElement(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
   }
 
   function renderQuestion() {
@@ -95,65 +95,97 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const question = questions[currentQuestion];
 
-    const heading = makeElement("h3", "", question.title);
-    const description = makeElement("p", "assessment-description", question.description);
-    const progress = makeElement(
+    const progress = element(
       "p",
       "assessment-progress",
       "Question " + (currentQuestion + 1) + " of " + questions.length
     );
 
-    const progressBar = makeElement("progress", "assessment-progress-bar");
+    const progressBar = element("progress", "assessment-progress-bar");
     progressBar.max = questions.length;
     progressBar.value = currentQuestion + 1;
     progressBar.setAttribute("aria-label", "Assessment progress");
 
-    container.append(progress, progressBar, heading, description);
+    container.appendChild(progressBar);
+    container.appendChild(progress);
+    container.appendChild(element("h3", "", question.title));
+    container.appendChild(
+      element("p", "assessment-description", question.description)
+    );
 
-    const options = makeElement("div", "assessment-options");
+    const options = element("div", "assessment-options");
 
     question.options.forEach(function (option) {
-      const label = makeElement("label", "assessment-option");
-      const input = document.createElement("input");
+      const selected = question.multiple
+        ? (answers[question.id] || []).includes(option.value)
+        : answers[question.id] === option.value;
 
-      input.type = question.multiple ? "checkbox" : "radio";
-      input.name = question.id;
-      input.value = option.value;
+      const choice = element(
+        "button",
+        "assessment-option" + (selected ? " selected" : ""),
+        option.label
+      );
 
-      if (question.multiple) {
-        input.checked = (answers[question.id] || []).includes(option.value);
-      } else {
-        input.checked = answers[question.id] === option.value;
-      }
+      choice.type = "button";
+      choice.setAttribute("aria-pressed", String(selected));
 
-      label.append(input, document.createTextNode(" " + option.label));
-      options.appendChild(label);
+      choice.addEventListener("click", function () {
+        if (question.multiple) {
+          const current = answers[question.id] || [];
+
+          if (current.includes(option.value)) {
+            answers[question.id] = current.filter(
+              value => value !== option.value
+            );
+          } else {
+            answers[question.id] = [...current, option.value];
+          }
+        } else {
+          answers[question.id] = option.value;
+        }
+
+        renderQuestion();
+      });
+
+      options.appendChild(choice);
     });
 
     container.appendChild(options);
 
-    const navigation = makeElement("div", "assessment-navigation");
+    const navigation = element("div", "assessment-navigation");
 
     if (currentQuestion > 0) {
-      const backButton = makeElement("button", "assessment-button secondary", "Back");
-      backButton.type = "button";
-      backButton.addEventListener("click", function () {
-        saveAnswers();
+      const back = element("button", "assessment-button secondary", "Back");
+      back.type = "button";
+
+      back.addEventListener("click", function () {
         currentQuestion--;
         renderQuestion();
       });
-      navigation.appendChild(backButton);
+
+      navigation.appendChild(back);
     }
 
-    const nextButton = makeElement(
+    const next = element(
       "button",
       "assessment-button",
-      currentQuestion === questions.length - 1 ? "See my next steps" : "Continue"
+      currentQuestion === questions.length - 1
+        ? "See my next steps"
+        : "Continue"
     );
 
-    nextButton.type = "button";
-    nextButton.addEventListener("click", function () {
-      if (!saveAnswers()) return;
+    next.type = "button";
+
+    next.addEventListener("click", function () {
+      const answer = answers[question.id];
+
+      if (
+        answer === undefined ||
+        (Array.isArray(answer) && answer.length === 0)
+      ) {
+        alert("Please select an answer to continue.");
+        return;
+      }
 
       if (currentQuestion < questions.length - 1) {
         currentQuestion++;
@@ -163,56 +195,29 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    navigation.appendChild(nextButton);
+    navigation.appendChild(next);
     container.appendChild(navigation);
 
-    const privacy = makeElement(
-      "p",
-      "assessment-privacy",
-      "Your answers are used in this browser to create your results. This assessment does not send or save your answers."
+    container.appendChild(
+      element(
+        "p",
+        "assessment-privacy",
+        "Your answers are used in this browser to create your results. This assessment does not send or save your answers."
+      )
     );
-
-    container.appendChild(privacy);
-  }
-
-  function saveAnswers() {
-    const question = questions[currentQuestion];
-
-    if (question.multiple) {
-      const selected = Array.from(
-        container.querySelectorAll('input[name="' + question.id + '"]:checked')
-      ).map(input => input.value);
-
-      if (!selected.length) {
-        alert("Please select at least one option to continue.");
-        return false;
-      }
-
-      answers[question.id] = selected;
-    } else {
-      const selected = container.querySelector(
-        'input[name="' + question.id + '"]:checked'
-      );
-
-      if (!selected) {
-        alert("Please select an answer to continue.");
-        return false;
-      }
-
-      answers[question.id] = selected.value;
-    }
-
-    return true;
   }
 
   function getRecommendedResources() {
-    const recommendedIds = new Set();
+    const ids = new Set();
 
-    function add(ids) {
-      ids.forEach(id => recommendedIds.add(id));
+    function add(list) {
+      list.forEach(id => ids.add(id));
     }
 
-    if (answers.safety === "no-safe-place" || answers.safety === "temporary") {
+    if (
+      answers.safety === "no-safe-place" ||
+      answers.safety === "temporary"
+    ) {
       add([
         "sacramento-211",
         "next-move-family-shelter",
@@ -233,7 +238,10 @@ document.addEventListener("DOMContentLoaded", function () {
       ]);
     }
 
-    if (answers.accessibility === "yes" || answers.accessibility === "unsure") {
+    if (
+      answers.accessibility === "yes" ||
+      answers.accessibility === "unsure"
+    ) {
       add([
         "shelter-plus-care",
         "ril-accessible-housing",
@@ -295,76 +303,98 @@ document.addEventListener("DOMContentLoaded", function () {
       ]);
     }
 
-    return resources.filter(resource => recommendedIds.has(resource.id));
+    return resources.filter(resource => ids.has(resource.id));
   }
 
   function renderResults() {
     container.replaceChildren();
 
-    const heading = makeElement("h2", "", "Your HOMEWARD AI Next Steps");
-    const introduction = makeElement(
-      "p",
-      "",
-      "Based on your answers, here are resources that may help. These are starting points, not guarantees of eligibility or availability."
+    container.appendChild(
+      element("h2", "", "Your HOMEWARD AI Next Steps")
     );
 
-    container.append(heading, introduction);
+    container.appendChild(
+      element(
+        "p",
+        "",
+        "Based on your answers, here are resources that may help. These are starting points, not guarantees of eligibility or availability."
+      )
+    );
 
     if (answers.safety === "no-safe-place") {
-      const urgent = makeElement(
-        "div",
-        "assessment-urgent",
-        "Immediate need: You indicated that you do not have a safe place to sleep tonight. Contact 211 for current local shelter referrals. If you are in immediate danger, call 911."
+      container.appendChild(
+        element(
+          "div",
+          "assessment-urgent",
+          "Immediate need: You indicated that you do not have a safe place to sleep tonight. Contact 211 for current local shelter referrals. If you are in immediate danger, call 911."
+        )
       );
-      container.appendChild(urgent);
     }
 
     if (answers.survivor === "yes") {
-      const privacyNotice = makeElement(
-        "p",
-        "assessment-privacy",
-        "For your safety, consider whether this device or browser history is monitored. Use a safer device if needed. Contact a confidential advocate before sharing identifying information."
+      container.appendChild(
+        element(
+          "p",
+          "assessment-privacy",
+          "For your safety, consider whether this device or browser history is monitored. Use a safer device if needed. Contact a confidential advocate before sharing identifying information."
+        )
       );
-      container.appendChild(privacyNotice);
     }
 
     const recommended = getRecommendedResources();
 
     if (!recommended.length) {
       container.appendChild(
-        makeElement("p", "", "No matching resources were found in the current directory. Contact 211 for additional local referrals.")
+        element(
+          "p",
+          "",
+          "No matching resources were found in the current directory. Contact 211 for additional local referrals."
+        )
       );
     } else {
       container.appendChild(
-        makeElement("h3", "", "Resources to explore (" + recommended.length + ")")
+        element("h3", "", "Resources to explore (" + recommended.length + ")")
       );
 
       recommended.forEach(function (resource) {
-        const card = makeElement("article", "resource-card");
-        card.appendChild(makeElement("h4", "", resource.name));
+        const card = element("article", "resource-card");
+
+        card.appendChild(element("h4", "", resource.name));
 
         if (resource.description) {
-          card.appendChild(makeElement("p", "", resource.description));
+          card.appendChild(element("p", "", resource.description));
         }
 
         if (resource.whoItMayHelp) {
-          card.appendChild(makeElement("p", "", "Who it may help: " + resource.whoItMayHelp));
+          card.appendChild(
+            element("p", "", "Who it may help: " + resource.whoItMayHelp)
+          );
         }
 
         if (resource.howToAccess) {
-          card.appendChild(makeElement("p", "", "How to access: " + resource.howToAccess));
+          card.appendChild(
+            element("p", "", "How to access: " + resource.howToAccess)
+          );
         }
 
         if (resource.phone) {
-          card.appendChild(makeElement("p", "", "Phone: " + resource.phone));
+          card.appendChild(
+            element("p", "", "Phone: " + resource.phone)
+          );
         }
 
         if (resource.status) {
-          card.appendChild(makeElement("p", "", "Access information: " + resource.status));
+          card.appendChild(
+            element("p", "", "Access information: " + resource.status)
+          );
         }
 
         if (resource.applicationUrl) {
-          const link = makeElement("a", "", "Application or access information");
+          const link = element(
+            "a",
+            "",
+            "Application or access information"
+          );
           link.href = resource.applicationUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -372,7 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (resource.sourceUrl) {
-          const source = makeElement("a", "", "Official source website");
+          const source = element("a", "", "Official source website");
           source.href = resource.sourceUrl;
           source.target = "_blank";
           source.rel = "noopener noreferrer";
@@ -383,16 +413,17 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    const limitations = makeElement(
-      "p",
-      "assessment-privacy",
-      "Important: This tool does not determine Coordinated Entry priority, establish program eligibility, confirm open beds or funding, or replace an assessment by a housing provider. Contact each program to verify current requirements and availability."
+    container.appendChild(
+      element(
+        "p",
+        "assessment-privacy",
+        "Important: This tool does not determine Coordinated Entry priority, establish program eligibility, confirm open beds or funding, or replace an assessment by a housing provider. Contact each program to verify current requirements and availability."
+      )
     );
 
-    container.appendChild(limitations);
-
-    const restart = makeElement("button", "assessment-button", "Start over");
+    const restart = element("button", "assessment-button", "Start over");
     restart.type = "button";
+
     restart.addEventListener("click", function () {
       Object.keys(answers).forEach(key => delete answers[key]);
       currentQuestion = 0;

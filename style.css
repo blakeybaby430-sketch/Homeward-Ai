@@ -1,8 +1,6 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -10,161 +8,271 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f7f8fc;
-  color: #253047;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
+  color: #252936;
+  background: #ffffff;
+}
+
+.container,
+.section-inner {
+  width: min(1100px, 92%);
+  margin: 0 auto;
 }
 
 header {
-  background: #172b4d;
-  color: white;
-  padding: 22px 7%;
+  background: #20283b;
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 2px 0 14px;
+  color: #d9deea;
+}
+
+nav {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-header span {
-  color: #9fd5c4;
+  gap: 20px;
 }
 
 nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
+  font-weight: 600;
 }
 
-.hero {
-  background: #e8f2f0;
-  padding: 85px 7%;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 6vw, 54px);
-  color: #172b4d;
-  max-width: 850px;
-  margin: 0 auto 20px;
-  line-height: 1.15;
-}
-
-.hero p {
-  max-width: 680px;
-  margin: 0 auto 28px;
-  font-size: 18px;
-  color: #526176;
-}
-
-.button {
-  display: inline-block;
-  background: #247b69;
-  color: white;
-  padding: 14px 25px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.button:hover {
-  background: #195e50;
+nav a:hover {
+  text-decoration: underline;
 }
 
 section {
-  padding: 65px 7%;
+  padding: 55px 0;
 }
 
-.section-title {
-  text-align: center;
-  color: #172b4d;
-  font-size: 32px;
-  margin-bottom: 15px;
+section h2 {
+  color: #20283b;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-top: 0;
 }
 
-.section-intro {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 35px;
-  color: #647084;
+.hero {
+  background: #eef1f7;
+  padding: 85px 0;
 }
 
-.features {
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  max-width: 850px;
+}
+
+.hero p {
+  max-width: 760px;
+  font-size: 1.1rem;
+}
+
+.btn,
+button.btn {
+  display: inline-block;
+  background: #344b70;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 13px 22px;
+  margin-top: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+button.btn:hover {
+  background: #243752;
+}
+
+#mission {
+  background: #ffffff;
+}
+
+.finder-section {
+  background: #f4f5f8;
+}
+
+.finder-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 22px;
-  max-width: 1150px;
-  margin: auto;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+  margin: 25px 0;
 }
 
-.feature {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 14px rgba(0,0,0,0.05);
+.finder-controls label,
+.calculator-grid label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
-.feature h3 {
-  color: #247b69;
-  margin-bottom: 10px;
+.finder-controls input,
+.finder-controls select,
+.calculator-grid input,
+.calculator-grid select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #c9ced8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #252936;
+  font: inherit;
 }
 
-.feature p {
-  color: #647084;
-  font-size: 15px;
+.finder-controls input:focus,
+.finder-controls select:focus,
+.calculator-grid input:focus,
+.calculator-grid select:focus {
+  outline: 2px solid #526d98;
+  outline-offset: 2px;
 }
 
-.mission {
-  background: #172b4d;
-  color: white;
-  text-align: center;
+.resource-card {
+  background: #ffffff;
+  border: 1px solid #dce0e8;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 2px 8px rgba(25, 35, 55, 0.05);
+  overflow-wrap: anywhere;
 }
 
-.mission h2 {
-  font-size: 30px;
-  margin-bottom: 15px;
+.resource-card h3 {
+  margin: 0 0 8px;
+  color: #20283b;
+  font-size: 1.3rem;
 }
 
-.mission p {
-  max-width: 750px;
-  margin: auto;
-  color: #dce6f2;
+.resource-card p {
+  margin: 10px 0;
+}
+
+.resource-category,
+.resource-verified {
+  color: #596274;
+  font-size: 0.92rem;
+}
+
+.resource-card a {
+  display: inline-block;
+  color: #294d80;
+  font-weight: 700;
+  margin: 10px 14px 0 0;
+}
+
+.resource-card a:hover {
+  text-decoration: none;
 }
 
 .notice {
-  text-align: center;
-  font-size: 13px;
-  color: #647084;
-  padding: 25px 7%;
+  background: #ffffff;
+  border-left: 4px solid #526d98;
+  padding: 16px 18px;
+  margin: 20px 0;
+}
+
+.calculator-section {
+  background: #ffffff;
+}
+
+.calculator-group {
+  margin: 32px 0;
+}
+
+.calculator-group h3 {
+  color: #344b70;
+  border-bottom: 1px solid #dce0e8;
+  padding-bottom: 8px;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#calculator-result {
+  background: #f4f5f8;
+  border: 1px solid #dce0e8;
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 30px;
+}
+
+#calculator-result h3 {
+  color: #20283b;
+}
+
+#calculator-result h4 {
+  color: #344b70;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+#how-it-works {
+  background: #eef1f7;
+}
+
+#how-it-works li,
+#principles li {
+  margin-bottom: 10px;
+}
+
+#principles {
+  background: #ffffff;
+}
+
+#development {
+  background: #f4f5f8;
 }
 
 footer {
-  background: #101f38;
-  color: #dce6f2;
+  background: #20283b;
+  color: #ffffff;
+  padding: 24px 0;
   text-align: center;
-  padding: 25px;
-  font-size: 14px;
 }
 
-@media (max-width: 600px) {
-  header {
-    justify-content: center;
-    text-align: center;
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  header h1 {
+    font-size: 1.7rem;
   }
 
-  nav a {
-    margin: 0 8px;
+  nav {
+    gap: 12px;
+  }
+
+  section {
+    padding: 40px 0;
+  }
+
+  .finder-controls,
+  .calculator-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero {
-    padding: 60px 6%;
+    padding: 60px 0;
   }
 }

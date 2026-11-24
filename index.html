@@ -19,6 +19,7 @@
         <a href="#home">Home</a>
         <a href="#finder">Find Housing</a>
         <a href="#assessment">Guided Assessment</a>
+        <a href="#pathways">Exhaust Every Avenue</a>
         <a href="#calculator">Affordability</a>
         <a href="#about">About</a>
       </nav>
@@ -136,6 +137,30 @@
       </div>
     </section>
 
+    <!-- EXHAUST EVERY AVENUE -->
+    <section id="pathways" class="pathways-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">GO BEYOND THE WAITLIST</p>
+          <h2>Exhaust Every Avenue</h2>
+
+          <p>
+            A closed waitlist, a denial, or one unavailable program
+            should not be the end of the search. Explore additional
+            legitimate housing pathways and practical ways forward.
+          </p>
+        </div>
+
+        <div class="pathways-container">
+          <div id="exhaustive-pathways">
+            <p>Loading your housing pathway navigator...</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- AFFORDABILITY CALCULATOR -->
     <section id="calculator" class="calculator-section">
       <div class="container">
@@ -157,134 +182,57 @@
 
               <div class="form-group">
                 <label for="adults">Number of adults</label>
-                <input
-                  type="number"
-                  id="adults"
-                  min="0"
-                  max="20"
-                  value="1"
-                  required
-                >
+                <input type="number" id="adults" min="0" max="20" value="1" required>
               </div>
 
               <div class="form-group">
                 <label for="children">Number of children</label>
-                <input
-                  type="number"
-                  id="children"
-                  min="0"
-                  max="20"
-                  value="0"
-                  required
-                >
+                <input type="number" id="children" min="0" max="20" value="0" required>
               </div>
 
               <div class="form-group">
                 <label for="bedrooms">Bedrooms needed</label>
-                <input
-                  type="number"
-                  id="bedrooms"
-                  min="0"
-                  max="10"
-                  value="1"
-                  required
-                >
+                <input type="number" id="bedrooms" min="0" max="10" value="1" required>
               </div>
 
               <div class="form-group">
                 <label for="monthly-income">Monthly income before taxes ($)</label>
-                <input
-                  type="number"
-                  id="monthly-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  required
-                >
+                <input type="number" id="monthly-income" min="0" step="0.01" placeholder="0" required>
               </div>
 
               <div class="form-group">
                 <label for="other-income">Benefits and other monthly income ($)</label>
-                <input
-                  type="number"
-                  id="other-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="other-income" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
               <div class="form-group">
                 <label for="monthly-expenses">Monthly expenses ($)</label>
-                <input
-                  type="number"
-                  id="monthly-expenses"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  required
-                >
+                <input type="number" id="monthly-expenses" min="0" step="0.01" placeholder="0" required>
               </div>
 
               <div class="form-group">
                 <label for="monthly-rent">Estimated monthly rent ($)</label>
-                <input
-                  type="number"
-                  id="monthly-rent"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="monthly-rent" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
               <div class="form-group">
                 <label for="security-deposit">Security deposit ($)</label>
-                <input
-                  type="number"
-                  id="security-deposit"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="security-deposit" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
               <div class="form-group">
                 <label for="moving-costs">Moving costs ($)</label>
-                <input
-                  type="number"
-                  id="moving-costs"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="moving-costs" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
               <div class="form-group">
                 <label for="utility-deposits">Utility deposits ($)</label>
-                <input
-                  type="number"
-                  id="utility-deposits"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="utility-deposits" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
               <div class="form-group">
                 <label for="available-savings">Money available for move-in ($)</label>
-                <input
-                  type="number"
-                  id="available-savings"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                  value="0"
-                >
+                <input type="number" id="available-savings" min="0" step="0.01" placeholder="0" value="0">
               </div>
 
             </div>
@@ -457,6 +405,7 @@
   <script src="script.js"></script>
   <script src="finder.js"></script>
   <script src="assessment.js"></script>
+  <script src="pathways.js"></script>
 
 </body>
 </html>

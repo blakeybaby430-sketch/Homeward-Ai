@@ -11,218 +11,313 @@
 
 <body>
 
-  <header>
-    <div class="container">
-      <h1>HOMEWARD <span>AI</span></h1>
-      <p class="tagline">A better road home starts here.</p>
-      <nav>
-        <a href="#mission">Our Mission</a>
-        <a href="#tools">Housing Tools</a>
-        <a href="#calculator">Affordability Calculator</a>
-      </nav>
+<header>
+  <div class="container">
+    <h1>HOMEWARD <span>AI</span></h1>
+    <p class="tagline">A better road home starts here.</p>
+    <nav>
+      <a href="#mission">Our Mission</a>
+      <a href="#tools">Housing Tools</a>
+      <a href="#calculator">Affordability Calculator</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">HOUSING NAVIGATION. REAL OPTIONS. REAL SUPPORT.</p>
+    <h2>Finding housing shouldn't feel impossible.</h2>
+    <p>
+      HOMEWARD AI helps individuals and families navigate housing
+      programs, uncover overlooked opportunities, understand their
+      rights, and move toward permanent housing.
+    </p>
+    <a class="button" href="#calculator">Explore Housing Tools</a>
+    <p class="free-note">Free housing navigation. No one should have to figure it out alone.</p>
+  </div>
+</section>
+
+<section id="mission" class="section">
+  <div class="container">
+    <h2>Our Mission</h2>
+    <p>
+      HOMEWARD AI exists to make housing resources easier to find,
+      understand, and access.
+    </p>
+    <p>
+      People experiencing homelessness often face confusing systems,
+      complicated applications, long waitlists, and repeated referrals.
+      We are building a platform that helps people understand their
+      options and move toward permanent housing.
+    </p>
+  </div>
+</section>
+
+<section id="tools" class="section alternate">
+  <div class="container">
+    <h2>Housing Tools</h2>
+    <p>Practical housing assistance, brought together in one place.</p>
+
+    <div class="tool-grid">
+      <article class="tool-card">
+        <h3>Housing Opportunity Finder</h3>
+        <p>Discover shelters, affordable housing, rental assistance, and vouchers.</p>
+      </article>
+
+      <article class="tool-card">
+        <h3>Exhaust Every Avenue</h3>
+        <p>Explore legitimate housing pathways and overlooked opportunities.</p>
+      </article>
+
+      <article class="tool-card">
+        <h3>Affordability Calculator</h3>
+        <p>Understand income, expenses, rent, and move-in costs.</p>
+      </article>
+
+      <article class="tool-card">
+        <h3>Rights and Advocacy</h3>
+        <p>Learn about housing protections, accommodations, appeals, and grievances.</p>
+      </article>
+
+      <article class="tool-card">
+        <h3>Document Generator</h3>
+        <p>Prepare housing statements, hardship letters, and application documents.</p>
+      </article>
+
+      <article class="tool-card">
+        <h3>Housing Stability</h3>
+        <p>Find guidance and resources to help maintain housing after moving in.</p>
+      </article>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
+<section id="calculator" class="section">
+  <div class="container">
 
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">HOUSING NAVIGATION. REAL OPTIONS. REAL SUPPORT.</p>
-        <h2>Finding housing shouldn't feel impossible.</h2>
-        <p>
-          HOMEWARD AI helps individuals and families navigate housing
-          programs, uncover overlooked opportunities, understand their
-          rights, and move toward permanent housing.
-        </p>
-        <a class="button" href="#calculator">Try the Affordability Calculator</a>
-        <p class="free-note">Free housing navigation. No one should have to figure it out alone.</p>
+    <h2>Housing Affordability Calculator</h2>
+
+    <p>
+      Tell us about your household's income, expenses, and housing needs.
+      This calculator provides an initial estimate and does not determine
+      eligibility for any specific housing program.
+    </p>
+
+    <form id="affordability-calculator">
+
+      <h3>1. Household Information</h3>
+
+      <div class="calculator-field">
+        <label for="adults">Number of adults</label>
+        <input type="number" id="adults" min="0" step="1" value="1" required>
       </div>
-    </section>
 
-    <section id="mission" class="section">
-      <div class="container">
-        <h2>Our Mission</h2>
-        <p>
-          HOMEWARD AI exists to make housing resources easier to find,
-          understand, and access.
-        </p>
-        <p>
-          People experiencing homelessness often face confusing systems,
-          complicated applications, long waitlists, and repeated referrals.
-          We are building a platform that helps people understand their
-          options and move toward permanent housing.
-        </p>
+      <div class="calculator-field">
+        <label for="children">Number of children</label>
+        <input type="number" id="children" min="0" step="1" value="0" required>
       </div>
-    </section>
 
-    <section id="tools" class="section alternate">
-      <div class="container">
-        <h2>Housing Tools</h2>
-        <p>Practical housing assistance, brought together in one place.</p>
-
-        <div class="tool-grid">
-          <article class="tool-card">
-            <h3>Housing Opportunity Finder</h3>
-            <p>Discover shelters, affordable housing, rental assistance, and vouchers.</p>
-          </article>
-
-          <article class="tool-card">
-            <h3>Exhaust Every Avenue</h3>
-            <p>Explore legitimate housing pathways and overlooked opportunities.</p>
-          </article>
-
-          <article class="tool-card">
-            <h3>Affordability Calculator</h3>
-            <p>Estimate affordable rent, household expenses, and remaining income.</p>
-          </article>
-
-          <article class="tool-card">
-            <h3>Rights and Advocacy</h3>
-            <p>Learn about housing protections, accommodations, appeals, and grievances.</p>
-          </article>
-
-          <article class="tool-card">
-            <h3>Document Generator</h3>
-            <p>Prepare housing statements, hardship letters, and application documents.</p>
-          </article>
-
-          <article class="tool-card">
-            <h3>Housing Stability</h3>
-            <p>Find guidance and resources to help maintain housing after moving in.</p>
-          </article>
-        </div>
+      <div class="calculator-field">
+        <label for="bedrooms">Bedrooms needed</label>
+        <select id="bedrooms" required>
+          <option value="0">Studio</option>
+          <option value="1" selected>1 bedroom</option>
+          <option value="2">2 bedrooms</option>
+          <option value="3">3 bedrooms</option>
+          <option value="4">4 bedrooms</option>
+          <option value="5">5 or more bedrooms</option>
+        </select>
       </div>
-    </section>
 
-    <section id="calculator" class="section">
-      <div class="container">
-        <h2>Housing Affordability Calculator</h2>
+      <h3>2. Monthly Household Income</h3>
+      <p>Enter the monthly amount for each source that applies. Use zero for sources you do not receive.</p>
 
-        <p>
-          Get a starting estimate of what your household may be able to
-          afford. Enter monthly amounts below. You do not need to provide
-          your name or any identifying information.
-        </p>
-
-        <form id="affordability-calculator">
-
-          <div class="calculator-field">
-            <label for="household-size">How many people are in your household?</label>
-            <input
-              type="number"
-              id="household-size"
-              min="1"
-              step="1"
-              value="1"
-              required
-            >
-          </div>
-
-          <div class="calculator-field">
-            <label for="monthly-income">Monthly income before taxes ($)</label>
-            <input
-              type="number"
-              id="monthly-income"
-              min="0"
-              step="0.01"
-              placeholder="Example: 1200"
-              value="0"
-              required
-            >
-          </div>
-
-          <div class="calculator-field">
-            <label for="monthly-benefits">Monthly benefits and other recurring income ($)</label>
-            <input
-              type="number"
-              id="monthly-benefits"
-              min="0"
-              step="0.01"
-              placeholder="Example: 800"
-              value="0"
-              required
-            >
-          </div>
-
-          <div class="calculator-field">
-            <label for="monthly-expenses">Total monthly expenses, excluding rent ($)</label>
-            <input
-              type="number"
-              id="monthly-expenses"
-              min="0"
-              step="0.01"
-              placeholder="Example: 500"
-              value="0"
-              required
-            >
-          </div>
-
-          <button type="submit" class="button">Calculate My Estimate</button>
-
-        </form>
-
-        <div id="calculator-result" class="calculator-result" role="status" aria-live="polite" hidden></div>
-
-        <p class="calculator-note">
-          This is an educational estimate, not a housing eligibility decision.
-          Housing programs use different income rules, deductions, utility
-          allowances, and affordability calculations.
-        </p>
-
+      <div class="calculator-field">
+        <label for="employment-income">Employment income before taxes ($)</label>
+        <input type="number" id="employment-income" min="0" step="0.01" value="0">
       </div>
-    </section>
 
-    <section id="how-it-works" class="section alternate">
-      <div class="container">
-        <h2>How HOMEWARD AI Will Work</h2>
-
-        <div class="steps">
-          <div>
-            <h3>1. Understand Your Situation</h3>
-            <p>Identify household needs, location, income, and housing barriers.</p>
-          </div>
-
-          <div>
-            <h3>2. Find Real Opportunities</h3>
-            <p>Search for programs and verify important information.</p>
-          </div>
-
-          <div>
-            <h3>3. Build a Housing Strategy</h3>
-            <p>Organize applications, documents, contacts, and follow-ups.</p>
-          </div>
-
-          <div>
-            <h3>4. Keep Moving Forward</h3>
-            <p>Explore additional options when an application or referral does not work out.</p>
-          </div>
-        </div>
+      <div class="calculator-field">
+        <label for="self-employment">Self-employment income ($)</label>
+        <input type="number" id="self-employment" min="0" step="0.01" value="0">
       </div>
-    </section>
 
-    <section class="development">
-      <div class="container">
-        <h2>We're Building Something Different.</h2>
-        <p>
-          HOMEWARD AI is currently in development. Some features are still
-          being built. Our goal is to create a free resource that can
-          eventually serve people across the United States.
-        </p>
+      <div class="calculator-field">
+        <label for="ssi-income">SSI ($)</label>
+        <input type="number" id="ssi-income" min="0" step="0.01" value="0">
       </div>
-    </section>
 
-  </main>
+      <div class="calculator-field">
+        <label for="ssdi-income">SSDI ($)</label>
+        <input type="number" id="ssdi-income" min="0" step="0.01" value="0">
+      </div>
 
-  <footer>
-    <div class="container">
-      <h2>HOMEWARD AI</h2>
-      <p>Building a better road home.</p>
-      <p>Free housing navigation for everyone.</p>
-      <p>&copy; <span id="current-year"></span> HOMEWARD AI</p>
+      <div class="calculator-field">
+        <label for="social-security">Social Security or retirement benefits ($)</label>
+        <input type="number" id="social-security" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="calworks-income">CalWORKs or other cash assistance ($)</label>
+        <input type="number" id="calworks-income" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="child-support">Child support or alimony ($)</label>
+        <input type="number" id="child-support" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="unemployment-income">Unemployment or disability benefits ($)</label>
+        <input type="number" id="unemployment-income" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="other-income">Other recurring income ($)</label>
+        <input type="number" id="other-income" min="0" step="0.01" value="0">
+      </div>
+
+      <h3>3. Monthly Household Expenses</h3>
+      <p>Enter your typical monthly expenses, excluding rent.</p>
+
+      <div class="calculator-field">
+        <label for="food-expense">Food and groceries ($)</label>
+        <input type="number" id="food-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="utilities-expense">Utilities ($)</label>
+        <input type="number" id="utilities-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="transport-expense">Transportation ($)</label>
+        <input type="number" id="transport-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="childcare-expense">Childcare ($)</label>
+        <input type="number" id="childcare-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="medical-expense">Medical and dental expenses ($)</label>
+        <input type="number" id="medical-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="insurance-expense">Insurance ($)</label>
+        <input type="number" id="insurance-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="debt-expense">Debt and loan payments ($)</label>
+        <input type="number" id="debt-expense" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="other-expenses">Other monthly expenses ($)</label>
+        <input type="number" id="other-expenses" min="0" step="0.01" value="0">
+      </div>
+
+      <h3>4. Move-In Costs</h3>
+      <p>Estimate the money needed to get into a home.</p>
+
+      <div class="calculator-field">
+        <label for="expected-rent">Expected monthly rent ($)</label>
+        <input type="number" id="expected-rent" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="deposit-cost">Security deposit ($)</label>
+        <input type="number" id="deposit-cost" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="moving-cost">Moving expenses ($)</label>
+        <input type="number" id="moving-cost" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="utility-deposits">Utility deposits and setup fees ($)</label>
+        <input type="number" id="utility-deposits" min="0" step="0.01" value="0">
+      </div>
+
+      <div class="calculator-field">
+        <label for="available-savings">Money currently available for move-in ($)</label>
+        <input type="number" id="available-savings" min="0" step="0.01" value="0">
+      </div>
+
+      <button type="submit" class="button">Calculate My Housing Estimate</button>
+
+    </form>
+
+    <div id="calculator-result" class="calculator-result" role="status" aria-live="polite" hidden></div>
+
+    <p class="calculator-note">
+      Your information is processed in your browser by this calculator.
+      It is not submitted to a housing agency. This estimate does not
+      establish program eligibility. Housing programs use different
+      income rules, deductions, utility allowances, and affordability
+      calculations.
+    </p>
+
+  </div>
+</section>
+
+<section id="how-it-works" class="section alternate">
+  <div class="container">
+    <h2>How HOMEWARD AI Will Work</h2>
+
+    <div class="steps">
+      <div>
+        <h3>1. Understand Your Situation</h3>
+        <p>Identify household needs, location, income, and housing barriers.</p>
+      </div>
+
+      <div>
+        <h3>2. Find Real Opportunities</h3>
+        <p>Search for programs and verify important information.</p>
+      </div>
+
+      <div>
+        <h3>3. Build a Housing Strategy</h3>
+        <p>Organize applications, documents, contacts, and follow-ups.</p>
+      </div>
+
+      <div>
+        <h3>4. Keep Moving Forward</h3>
+        <p>Explore additional options when an application or referral does not work out.</p>
+      </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<section class="development">
+  <div class="container">
+    <h2>We're Building Something Different.</h2>
+    <p>
+      HOMEWARD AI is currently in development. Some features are still
+      being built. Our goal is to create a free resource that can
+      eventually serve people across the United States.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2>HOMEWARD AI</h2>
+    <p>Building a better road home.</p>
+    <p>Free housing navigation for everyone.</p>
+    <p>&copy; <span id="current-year"></span> HOMEWARD AI</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>

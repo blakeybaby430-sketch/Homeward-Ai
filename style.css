@@ -188,6 +188,93 @@ button.btn:hover {
   margin: 20px 0;
 }
 
+/* HOUSING ASSESSMENT */
+
+.assessment-section {
+  background: #f4f5f8;
+}
+
+.assessment-container {
+  max-width: 850px;
+  margin: 30px auto 0;
+  background: #ffffff;
+  border: 1px solid #dce0e8;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(25, 35, 55, 0.06);
+}
+
+.assessment-progress {
+  height: 9px;
+  background: #e5e8ef;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 25px;
+}
+
+.assessment-progress-bar {
+  height: 100%;
+  background: #526d98;
+  border-radius: 20px;
+  transition: width 0.2s ease;
+}
+
+.assessment-option {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  border: 2px solid #d4d9e3;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #252936;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.assessment-option:hover {
+  background: #f0f3f9;
+  border-color: #526d98;
+}
+
+.assessment-option.selected,
+.assessment-option[aria-pressed="true"] {
+  background: #e3eaf5;
+  border: 2px solid #344b70;
+  color: #20283b;
+  box-shadow: inset 5px 0 0 #344b70;
+}
+
+.assessment-option:focus-visible {
+  outline: 3px solid #526d98;
+  outline-offset: 3px;
+}
+
+.assessment-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.assessment-container .btn {
+  margin-right: 10px;
+}
+
+.assessment-container h3 {
+  color: #20283b;
+}
+
+.assessment-container p {
+  margin-bottom: 14px;
+}
+
+.assessment-container .resource-card {
+  margin: 18px 0;
+}
+
 .calculator-section {
   background: #ffffff;
 }
@@ -274,5 +361,9 @@ footer p {
 
   .hero {
     padding: 60px 0;
+  }
+
+  .assessment-container {
+    padding: 18px;
   }
 }

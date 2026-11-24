@@ -4,14 +4,17 @@
 document.addEventListener("DOMContentLoaded", function () {
   const finder = document.getElementById("housing-finder");
 
-  if (!finder) return;
+  if (!finder || typeof housingResources === "undefined") return;
 
   const searchInput = document.getElementById("resource-search");
   const categoryFilter = document.getElementById("resource-category");
   const resultsContainer = document.getElementById("resource-results");
   const countElement = document.getElementById("resource-count");
 
-  // Resources grouped by the type of household or need
+  if (!searchInput || !categoryFilter || !resultsContainer || !countElement) {
+    return;
+  }
+
   const audienceGroups = {
     families: [
       "sacramento-211",
@@ -22,46 +25,99 @@ document.addEventListener("DOMContentLoaded", function () {
       "cada-affordable-housing",
       "shra-affordable-rentals"
     ],
-
     disability: [
       "sacramento-211",
       "shelter-plus-care",
       "ril-accessible-housing"
     ],
-
     noIncome: [
       "sacramento-general-assistance"
     ]
   };
 
-  // Create the additional audience filter
-  const audienceWrapper = document.createElement("div");
+  const needGroups = {
+    emergency: [
+      "sacramento-211",
+      "next-move-family-shelter"
+    ],
+    permanent: [
+      "shra-waitlists",
+      "shelter-plus-care",
+      "cada-affordable-housing",
+      "shra-affordable-rentals"
+    ],
+    moveIn: [
+      "sacramento-211",
+      "calworks-homeless-assistance",
+      "calworks-housing-support"
+    ],
+    utilities: [
+      "sacramento-211",
+      "calworks-housing-support"
+    ],
+    transportation: [
+      "sacramento-211"
+    ],
+    tenant: [
+      "sacramento-211",
+      "renters-helpline"
+    ]
+  };
 
-  const audienceLabel = document.createElement("label");
-  audienceLabel.htmlFor = "resource-audience";
-  audienceLabel.textContent = "Who are you looking for help for?";
+  function createFilter(labelText, id, options) {
+    const wrapper = document.createElement("div");
 
-  const audienceFilter = document.createElement("select");
-  audienceFilter.id = "resource-audience";
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = labelText;
 
-  const audienceOptions = [
-    ["all", "All households and needs"],
-    ["families", "Families with children"],
-    ["disability", "Disability & accessible housing"],
-    ["noIncome", "No-income financial support"]
-  ];
+    const select = document.createElement("select");
+    select.id = id;
 
-  audienceOptions.forEach(function (item) {
-    const option = document.createElement("option");
-    option.value = item[0];
-    option.textContent = item[1];
-    audienceFilter.append(option);
-  });
+    options.forEach(function (item) {
+      const option = document.createElement("option");
+      option.value = item[0];
+      option.textContent = item[1];
+      select.append(option);
+    });
 
-  audienceWrapper.append(audienceLabel, audienceFilter);
+    wrapper.append(label, select);
+    return { wrapper: wrapper, select: select };
+  }
+
+  const audienceFilter = createFilter(
+    "Who are you looking for help for?",
+    "resource-audience",
+    [
+      ["all", "All households and needs"],
+      ["families", "Families with children"],
+      ["disability", "Disability & accessible housing"],
+      ["noIncome", "No-income financial support"]
+    ]
+  );
+
   categoryFilter.parentElement.insertAdjacentElement(
     "afterend",
-    audienceWrapper
+    audienceFilter.wrapper
+  );
+
+  const needFilter = createFilter(
+    "What kind of help do you need?",
+    "resource-need",
+    [
+      ["all", "All types of help"],
+      ["emergency", "Emergency shelter"],
+      ["permanent", "Permanent & subsidized housing"],
+      ["moveIn", "Move-in costs & rental assistance"],
+      ["utilities", "Utility assistance"],
+      ["transportation", "Transportation referrals"],
+      ["tenant", "Tenant rights & housing stability"]
+    ]
+  );
+
+  audienceFilter.wrapper.insertAdjacentElement(
+    "afterend",
+    needFilter.wrapper
   );
 
   function createTextElement(tag, label, value) {
@@ -73,7 +129,9 @@ document.addEventListener("DOMContentLoaded", function () {
       element.append(strong);
     }
 
-    element.append(document.createTextNode(value || "Not provided"));
+    element.append(
+      document.createTextNode(value || "Not provided")
+    );
 
     return element;
   }
@@ -160,7 +218,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function displayResources() {
     const searchTerm = searchInput.value.trim().toLowerCase();
     const selectedCategory = categoryFilter.value;
-    const selectedAudience = audienceFilter.value;
+    const selectedAudience = audienceFilter.select.value;
+    const selectedNeed = needFilter.select.value;
 
     const filteredResources = housingResources.filter(function (resource) {
       const searchableText = [
@@ -179,20 +238,20 @@ document.addEventListener("DOMContentLoaded", function () {
         selectedCategory === "all" ||
         resource.category === selectedCategory;
 
-      let matchesAudience = true;
+      const matchesAudience =
+        selectedAudience === "all" ||
+        audienceGroups[selectedAudience].includes(resource.id);
 
-      if (selectedAudience === "families") {
-        matchesAudience =
-          audienceGroups.families.includes(resource.id);
-      } else if (selectedAudience === "disability") {
-        matchesAudience =
-          audienceGroups.disability.includes(resource.id);
-      } else if (selectedAudience === "noIncome") {
-        matchesAudience =
-          audienceGroups.noIncome.includes(resource.id);
-      }
+      const matchesNeed =
+        selectedNeed === "all" ||
+        needGroups[selectedNeed].includes(resource.id);
 
-      return matchesSearch && matchesCategory && matchesAudience;
+      return (
+        matchesSearch &&
+        matchesCategory &&
+        matchesAudience &&
+        matchesNeed
+      );
     });
 
     resultsContainer.replaceChildren();
@@ -216,7 +275,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Populate category choices from the resource database
   const categories = [...new Set(
     housingResources.map(function (resource) {
       return resource.category;
@@ -232,7 +290,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   searchInput.addEventListener("input", displayResources);
   categoryFilter.addEventListener("change", displayResources);
-  audienceFilter.addEventListener("change", displayResources);
+  audienceFilter.select.addEventListener("change", displayResources);
+  needFilter.select.addEventListener("change", displayResources);
 
   displayResources();
 });

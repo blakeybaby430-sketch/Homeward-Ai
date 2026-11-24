@@ -4,14 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>HOMEWARD AI | A Better Road Home</title>
-
-  <meta
-    name="description"
-    content="HOMEWARD AI is a free housing navigation and advocacy platform helping individuals and families find, secure, and maintain permanent housing."
-  >
-
+  <meta name="description" content="Free housing navigation and advocacy for individuals and families.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,11 +15,10 @@
     <div class="container">
       <h1>HOMEWARD <span>AI</span></h1>
       <p class="tagline">A better road home starts here.</p>
-
       <nav>
         <a href="#mission">Our Mission</a>
         <a href="#tools">Housing Tools</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#calculator">Affordability Calculator</a>
       </nav>
     </div>
   </header>
@@ -35,17 +28,13 @@
     <section class="hero">
       <div class="container">
         <p class="eyebrow">HOUSING NAVIGATION. REAL OPTIONS. REAL SUPPORT.</p>
-
         <h2>Finding housing shouldn't feel impossible.</h2>
-
         <p>
           HOMEWARD AI helps individuals and families navigate housing
           programs, uncover overlooked opportunities, understand their
           rights, and move toward permanent housing.
         </p>
-
-        <a class="button" href="#tools">Explore Housing Tools</a>
-
+        <a class="button" href="#calculator">Try the Affordability Calculator</a>
         <p class="free-note">Free housing navigation. No one should have to figure it out alone.</p>
       </div>
     </section>
@@ -53,22 +42,15 @@
     <section id="mission" class="section">
       <div class="container">
         <h2>Our Mission</h2>
-
         <p>
           HOMEWARD AI exists to make housing resources easier to find,
           understand, and access.
         </p>
-
         <p>
           People experiencing homelessness often face confusing systems,
-          complicated applications, long waitlists, and repeated referrals
-          without meaningful progress.
-        </p>
-
-        <p>
+          complicated applications, long waitlists, and repeated referrals.
           We are building a platform that helps people understand their
-          options, identify legitimate pathways, prepare stronger
-          applications, and keep moving forward.
+          options and move toward permanent housing.
         </p>
       </div>
     </section>
@@ -76,131 +58,155 @@
     <section id="tools" class="section alternate">
       <div class="container">
         <h2>Housing Tools</h2>
-
-        <p>
-          Our goal is to bring practical housing assistance into one place.
-        </p>
+        <p>Practical housing assistance, brought together in one place.</p>
 
         <div class="tool-grid">
-
           <article class="tool-card">
             <h3>Housing Opportunity Finder</h3>
-            <p>
-              Discover shelters, affordable housing, rental assistance,
-              vouchers, and other housing programs.
-            </p>
+            <p>Discover shelters, affordable housing, rental assistance, and vouchers.</p>
           </article>
 
           <article class="tool-card">
             <h3>Exhaust Every Avenue</h3>
-            <p>
-              Explore legitimate housing pathways, overlooked programs,
-              alternative application routes, and possible escalation options.
-            </p>
+            <p>Explore legitimate housing pathways and overlooked opportunities.</p>
           </article>
 
           <article class="tool-card">
             <h3>Affordability Calculator</h3>
-            <p>
-              Understand income limits, estimated affordable rent,
-              household expenses, and potential housing assistance.
-            </p>
+            <p>Estimate affordable rent, household expenses, and remaining income.</p>
           </article>
 
           <article class="tool-card">
             <h3>Rights and Advocacy</h3>
-            <p>
-              Learn about applicable housing protections, accommodation
-              requests, appeals, grievances, and advocacy options.
-            </p>
+            <p>Learn about housing protections, accommodations, appeals, and grievances.</p>
           </article>
 
           <article class="tool-card">
             <h3>Document Generator</h3>
-            <p>
-              Prepare housing statements, hardship letters, follow-ups,
-              accommodation requests, and other application documents.
-            </p>
+            <p>Prepare housing statements, hardship letters, and application documents.</p>
           </article>
 
           <article class="tool-card">
             <h3>Housing Stability</h3>
-            <p>
-              Find resources and guidance to help maintain housing
-              after moving in.
-            </p>
+            <p>Find guidance and resources to help maintain housing after moving in.</p>
           </article>
-
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section">
+    <section id="calculator" class="section">
+      <div class="container">
+        <h2>Housing Affordability Calculator</h2>
+
+        <p>
+          Get a starting estimate of what your household may be able to
+          afford. Enter monthly amounts below. You do not need to provide
+          your name or any identifying information.
+        </p>
+
+        <form id="affordability-calculator">
+
+          <div class="calculator-field">
+            <label for="household-size">How many people are in your household?</label>
+            <input
+              type="number"
+              id="household-size"
+              min="1"
+              step="1"
+              value="1"
+              required
+            >
+          </div>
+
+          <div class="calculator-field">
+            <label for="monthly-income">Monthly income before taxes ($)</label>
+            <input
+              type="number"
+              id="monthly-income"
+              min="0"
+              step="0.01"
+              placeholder="Example: 1200"
+              value="0"
+              required
+            >
+          </div>
+
+          <div class="calculator-field">
+            <label for="monthly-benefits">Monthly benefits and other recurring income ($)</label>
+            <input
+              type="number"
+              id="monthly-benefits"
+              min="0"
+              step="0.01"
+              placeholder="Example: 800"
+              value="0"
+              required
+            >
+          </div>
+
+          <div class="calculator-field">
+            <label for="monthly-expenses">Total monthly expenses, excluding rent ($)</label>
+            <input
+              type="number"
+              id="monthly-expenses"
+              min="0"
+              step="0.01"
+              placeholder="Example: 500"
+              value="0"
+              required
+            >
+          </div>
+
+          <button type="submit" class="button">Calculate My Estimate</button>
+
+        </form>
+
+        <div id="calculator-result" class="calculator-result" role="status" aria-live="polite" hidden></div>
+
+        <p class="calculator-note">
+          This is an educational estimate, not a housing eligibility decision.
+          Housing programs use different income rules, deductions, utility
+          allowances, and affordability calculations.
+        </p>
+
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section alternate">
       <div class="container">
         <h2>How HOMEWARD AI Will Work</h2>
 
         <div class="steps">
           <div>
             <h3>1. Understand Your Situation</h3>
-            <p>
-              Identify household needs, location, income, housing barriers,
-              and immediate concerns.
-            </p>
+            <p>Identify household needs, location, income, and housing barriers.</p>
           </div>
 
           <div>
             <h3>2. Find Real Opportunities</h3>
-            <p>
-              Search for programs and pathways that may fit your
-              circumstances and verify important information.
-            </p>
+            <p>Search for programs and verify important information.</p>
           </div>
 
           <div>
             <h3>3. Build a Housing Strategy</h3>
-            <p>
-              Organize next steps, applications, documents, contacts,
-              and follow-ups.
-            </p>
+            <p>Organize applications, documents, contacts, and follow-ups.</p>
           </div>
 
           <div>
             <h3>4. Keep Moving Forward</h3>
-            <p>
-              Explore additional options when an application is denied,
-              a waitlist is closed, or a referral does not work out.
-            </p>
+            <p>Explore additional options when an application or referral does not work out.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section alternate">
-      <div class="container">
-        <h2>Built Around People, Not Paperwork</h2>
-
-        <p>
-          Housing assistance should be understandable, accessible,
-          respectful, and practical.
-        </p>
-
-        <p>
-          HOMEWARD AI will prioritize accurate information, privacy,
-          transparency, and legitimate opportunities. It will never
-          encourage people to falsify information or misrepresent
-          their circumstances.
-        </p>
       </div>
     </section>
 
     <section class="development">
       <div class="container">
         <h2>We're Building Something Different.</h2>
-
         <p>
-          HOMEWARD AI is currently in development. Our housing tools
-          are not active yet. Our goal is to build a free resource
-          that can eventually serve people across the United States.
+          HOMEWARD AI is currently in development. Some features are still
+          being built. Our goal is to create a free resource that can
+          eventually serve people across the United States.
         </p>
       </div>
     </section>

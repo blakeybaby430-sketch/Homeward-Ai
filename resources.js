@@ -169,19 +169,19 @@ const housingResources = [
     name: "Sacramento Renters Helpline",
     category: "Tenant Rights and Housing Stability",
     area: "Sacramento County",
-    description: "Telephone counseling and mediation services for renters and landlords dealing with housing disputes.",
-    whoItMayHelp: "Renters experiencing landlord disputes, housing instability, or questions about tenant protections.",
-    howToAccess: "Call the Renters Helpline or visit its official website.",
-    phone: "(916) 389-7877",
-    status: "Counseling and mediation inquiries",
-    availabilityNote: "Provides information and mediation services, not direct rental payments or guaranteed housing.",
-    applicationUrl: "https://www.rentershelpline.org/",
-    sourceUrl: "https://www.cityofsacramento.gov/community-development/code-compliance/rental-info-hub/tenant-protection-program/resources",
-    sourceName: "City of Sacramento",
+    description: "A renter counseling and mediation service that is currently listed by Sacramento County as temporarily closed.",
+    whoItMayHelp: "Renters seeking information about landlord disputes, housing instability, or tenant protections.",
+    howToAccess: "The helpline is temporarily closed. Contact 211 Sacramento for current tenant legal support and housing resource referrals.",
+    phone: "Temporarily closed",
+    status: "Temporarily closed — verify reopening before referral",
+    availabilityNote: "Do not rely on this service being available. Contact 211 Sacramento at 211 or 1-844-546-1464 for alternative assistance.",
+    applicationUrl: "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+    sourceUrl: "https://www.saccounty.gov/",
+    sourceName: "Sacramento County",
     lastVerified: "2026-11-24"
   },
 
-  // NEW DOMESTIC VIOLENCE AND SURVIVOR RESOURCES
+  // DOMESTIC VIOLENCE AND SURVIVOR RESOURCES
 
   {
     id: "weave-safehouse",
@@ -232,7 +232,7 @@ const housingResources = [
     lastVerified: "2026-11-24"
   },
 
-  // NEW RENTAL DEPOSIT AND MOVE-IN ASSISTANCE
+  // RENTAL DEPOSIT AND MOVE-IN ASSISTANCE
 
   {
     id: "shelter-inc-deposit-assistance",
@@ -267,7 +267,7 @@ const housingResources = [
     lastVerified: "2026-11-24"
   },
 
-  // NEW UTILITY ASSISTANCE
+  // UTILITY ASSISTANCE
 
   {
     id: "community-resource-project-heap",
@@ -302,7 +302,7 @@ const housingResources = [
     lastVerified: "2026-11-24"
   },
 
-  // NEW FAMILY TRANSITIONAL HOUSING
+  // FAMILY TRANSITIONAL HOUSING
 
   {
     id: "voa-family-transitional-housing",
@@ -321,7 +321,7 @@ const housingResources = [
     lastVerified: "2026-11-24"
   },
 
-  // NEW LEGAL AID AND TENANT ADVOCACY
+  // LEGAL AID AND TENANT ADVOCACY
 
   {
     id: "legal-services-northern-california",

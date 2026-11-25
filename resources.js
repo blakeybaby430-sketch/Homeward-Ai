@@ -2,7 +2,7 @@
 "use strict";
 
 const housingResources = [
-  // EXISTING HOUSING AND HOMELESSNESS RESOURCES
+  // HOUSING NAVIGATION
 
   {
     id: "sacramento-211",
@@ -15,6 +15,22 @@ const housingResources = [
     phone: "211 or 1-844-546-1464",
     status: "Referral and information service",
     availabilityNote: "Ask about current shelter availability, Coordinated Access, and alternative housing pathways. A referral does not guarantee placement.",
+    applicationUrl: "https://www.211sacramento.org/211/housing-resources/",
+    sourceUrl: "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+    sourceName: "Sacramento County",
+    lastVerified: "2026-11-24"
+  },
+  {
+    id: "sacramento-coordinated-access",
+    name: "Sacramento Coordinated Access System",
+    category: "Housing Navigation",
+    area: "Sacramento County",
+    description: "Sacramento's coordinated homelessness response system connects people experiencing homelessness with assessment, housing problem-solving, referrals, and potential housing interventions based on their circumstances and available resources.",
+    whoItMayHelp: "Individuals and families experiencing homelessness who need help navigating shelter and housing resources.",
+    howToAccess: "Contact 211 Sacramento and ask how to access Coordinated Access, homelessness assessment, housing problem-solving, and current referral procedures.",
+    phone: "211 or 1-844-546-1464",
+    status: "Access and assessment procedures vary",
+    availabilityNote: "Assessment or referral does not guarantee shelter or housing. Access procedures, eligibility, prioritization, and available interventions may change. Ask about alternative pathways if a housing referral is not immediately available.",
     applicationUrl: "https://www.211sacramento.org/211/housing-resources/",
     sourceUrl: "https://schs.saccounty.gov/us/en/how-to-get-help.html",
     sourceName: "Sacramento County",
@@ -164,6 +180,9 @@ const housingResources = [
     sourceName: "Sacramento County Department of Human Assistance",
     lastVerified: "2026-11-24"
   },
+
+  // TENANT RIGHTS AND HOUSING STABILITY
+
   {
     id: "renters-helpline",
     name: "Sacramento Renters Helpline",

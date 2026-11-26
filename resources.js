@@ -373,5 +373,43 @@ const housingResources = [
     sourceUrl: "https://www.saccourt.ca.gov/self-help/advisory-clinic-for-small-claims-and-unlawful-detainer",
     sourceName: "Sacramento Superior Court",
     lastVerified: "2026-11-24"
+  },
+
+  // PUBLIC HOUSING
+
+  {
+    id: "shra-public-housing",
+    name: "SHRA Public Housing Program",
+    category: "Public Housing",
+    area: "Sacramento County",
+    description: "Federally assisted public housing managed by the Sacramento Housing and Redevelopment Agency. Housing includes apartments, duplexes, and single-family homes rented to eligible households at affordable rates.",
+    whoItMayHelp: "Eligible low-income individuals and families seeking affordable public housing. Waiting-list preferences may include Sacramento County residency or employment, disability, veteran status, rent burden, and homelessness.",
+    howToAccess: "Apply through the official Sacwaitlist portal. Review the available property and bedroom-size waiting lists and apply to every list for which your household qualifies. Contact SHRA for paper applications or reasonable accommodations.",
+    phone: "(916) 440-1390",
+    status: "Applications accepted for selected properties and bedroom sizes; individual waiting lists vary",
+    availabilityNote: "Being on a waiting list does not guarantee immediate placement. Keep your address, phone number, email, household composition, and income information updated. SHRA says changes must be reported in writing within 30 days. There is no application fee. Reasonable accommodation assistance is available.",
+    applicationUrl: "https://www.sacwaitlist.com/",
+    sourceUrl: "https://www.shra.org/shra-housing-programs/public-housing-program-frequently-asked-questions-faq/",
+    sourceName: "Sacramento Housing and Redevelopment Agency",
+    lastVerified: "2026-11-24"
+  },
+
+  // PROJECT-BASED VOUCHER HOUSING
+
+  {
+    id: "shra-project-based-vouchers",
+    name: "SHRA Project-Based Voucher Program",
+    category: "Project-Based Voucher Housing",
+    area: "Sacramento County",
+    description: "Rental assistance attached to specific privately owned affordable housing communities. Unlike a tenant-based voucher, the assistance is connected to the designated apartment rather than following the household to any qualifying rental.",
+    whoItMayHelp: "Eligible low-income individuals and families seeking an affordable apartment with rental assistance attached to the property. Some properties or waiting lists may have specific age, household, disability, or referral requirements.",
+    howToAccess: "Review Project-Based Voucher waiting lists through Sacwaitlist and apply to each property-specific list for which your household qualifies. Contact SHRA for help with applications, reasonable accommodations, or questions about a particular property.",
+    phone: "(916) 440-1390",
+    status: "Property-specific waiting lists; openings and referral procedures vary",
+    availabilityNote: "Project-Based Voucher assistance is tied to a specific property. Some waiting lists are open to public applications, while others may accept referrals through designated service providers. Do not assume every property is accepting applications. Confirm the current requirements and availability before applying. There is no application fee.",
+    applicationUrl: "https://www.sacwaitlist.com/",
+    sourceUrl: "https://www.shra.org/housing-choice-voucher-program/",
+    sourceName: "Sacramento Housing and Redevelopment Agency",
+    lastVerified: "2026-11-24"
   }
 ];

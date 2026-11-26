@@ -4,16 +4,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HOMEWARD AI helps individuals and families find housing resources, navigate assistance programs, and work toward stable permanent housing.">
+
+  <meta
+    name="description"
+    content="HOMEWARD AI helps individuals and families find housing resources, navigate assistance programs, and work toward stable permanent housing."
+  >
+
+  <meta name="theme-color" content="#F9F5F2">
+
   <title>HOMEWARD AI | Housing Navigation & Advocacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <!-- HEADER AND BRANDING -->
   <header class="site-header">
     <div class="container header-content">
-      <a href="#home" class="logo">HOMEWARD <span>AI</span></a>
+
+      <a
+        href="#home"
+        class="brand-lockup"
+        aria-label="HOMEWARD AI Home"
+      >
+
+        <span class="brand-emblem">
+
+          <svg
+            viewBox="0 0 64 64"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Home and heart emblem with hummingbird"
+          >
+
+            <!-- Home outline -->
+            <path
+              d="M10 30 L32 12 L54 30"
+              fill="none"
+              stroke="#653B61"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M17 27 V51 H47 V27"
+              fill="none"
+              stroke="#653B61"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Heart -->
+            <path
+              d="M32 43 C27 39 23 36 23 32 C23 27 30 25 32 31 C35 25 41 27 41 32 C41 36 36 40 32 43 Z"
+              fill="#A99AAF"
+            />
+
+            <!-- Hummingbird -->
+            <path
+              d="M43 13 C47 8 52 9 55 12 C51 12 49 15 47 18 L42 20 L45 16 L39 15 Z"
+              fill="#652D43"
+            />
+
+            <path
+              d="M46 13 L51 5"
+              fill="none"
+              stroke="#652D43"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </span>
+
+        <span class="brand-wordmark">
+
+          <span class="brand-name">
+            HOMEWARD <span>AI</span>
+          </span>
+
+          <span class="brand-tagline">
+            A clearer path home
+          </span>
+
+        </span>
+
+      </a>
 
       <nav aria-label="Main navigation">
         <a href="#home">Home</a>
@@ -23,17 +111,24 @@
         <a href="#calculator">Affordability</a>
         <a href="#about">About</a>
       </nav>
+
     </div>
   </header>
+
 
   <main>
 
     <!-- HERO -->
     <section id="home" class="hero">
       <div class="container">
-        <p class="eyebrow">HOUSING NAVIGATION. ADVOCACY. HOPE.</p>
 
-        <h1>A clearer path from housing instability to a place to call home.</h1>
+        <p class="eyebrow">
+          HOUSING NAVIGATION. ADVOCACY. HOPE.
+        </p>
+
+        <h1>
+          A clearer path from housing instability to a place to call home.
+        </h1>
 
         <p class="hero-description">
           HOMEWARD AI is a free housing navigation and advocacy platform
@@ -43,18 +138,29 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#assessment" class="button">Find My Next Steps</a>
-          <a href="#finder" class="button secondary">Explore Housing Resources</a>
+          <a href="#assessment" class="button">
+            Find My Next Steps
+          </a>
+
+          <a href="#finder" class="button secondary">
+            Explore Housing Resources
+          </a>
         </div>
+
       </div>
     </section>
+
 
     <!-- MISSION -->
     <section id="about" class="mission-section">
       <div class="container">
+
         <div class="section-heading">
           <p class="eyebrow">OUR MISSION</p>
-          <h2>Housing help should be easier to find and understand.</h2>
+
+          <h2>
+            Housing help should be easier to find and understand.
+          </h2>
         </div>
 
         <p>
@@ -70,15 +176,20 @@
           circumstances, what steps to take, and what other legitimate
           pathways may be available.
         </p>
+
       </div>
     </section>
+
 
     <!-- HOUSING OPPORTUNITY FINDER -->
     <section id="finder" class="finder-section">
       <div class="container">
+
         <div class="section-heading">
           <p class="eyebrow">HOUSING RESOURCE DIRECTORY</p>
+
           <h2>Explore Housing Opportunities</h2>
+
           <p>
             Search available resource information and filter by the
             kind of support you need.
@@ -86,10 +197,14 @@
         </div>
 
         <div id="housing-finder">
+
           <div class="finder-controls">
 
             <div>
-              <label for="resource-search">Search housing resources</label>
+              <label for="resource-search">
+                Search housing resources
+              </label>
+
               <input
                 type="search"
                 id="resource-search"
@@ -98,7 +213,10 @@
             </div>
 
             <div>
-              <label for="resource-category">Filter by category</label>
+              <label for="resource-category">
+                Filter by category
+              </label>
+
               <select id="resource-category">
                 <option value="all">All categories</option>
               </select>
@@ -111,9 +229,12 @@
           <div id="resource-results" aria-live="polite">
             <p>Loading housing resources...</p>
           </div>
+
         </div>
+
       </div>
     </section>
+
 
     <!-- GUIDED HOUSING ASSESSMENT -->
     <section id="assessment" class="assessment-section">
@@ -121,6 +242,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">PERSONALIZED HOUSING GUIDANCE</p>
+
           <h2>Find Your Next Steps</h2>
 
           <p>
@@ -130,12 +252,16 @@
           </p>
         </div>
 
-        <div id="housing-assessment" class="assessment-container">
+        <div
+          id="housing-assessment"
+          class="assessment-container"
+        >
           <p>Loading your housing assessment...</p>
         </div>
 
       </div>
     </section>
+
 
     <!-- EXHAUST EVERY AVENUE -->
     <section id="pathways" class="pathways-section">
@@ -143,6 +269,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">GO BEYOND THE WAITLIST</p>
+
           <h2>Exhaust Every Avenue</h2>
 
           <p>
@@ -153,13 +280,16 @@
         </div>
 
         <div class="pathways-container">
+
           <div id="exhaustive-pathways">
             <p>Loading your housing pathway navigator...</p>
           </div>
+
         </div>
 
       </div>
     </section>
+
 
     <!-- AFFORDABILITY CALCULATOR -->
     <section id="calculator" class="calculator-section">
@@ -167,6 +297,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">HOUSING AFFORDABILITY</p>
+
           <h2>Understand What You Can Afford</h2>
 
           <p>
@@ -176,63 +307,168 @@
         </div>
 
         <div class="calculator-container">
+
           <form id="affordability-form">
 
             <div class="calculator-grid">
 
               <div class="form-group">
                 <label for="adults">Number of adults</label>
-                <input type="number" id="adults" min="0" max="20" value="1" required>
+
+                <input
+                  type="number"
+                  id="adults"
+                  min="0"
+                  max="20"
+                  value="1"
+                  required
+                >
               </div>
 
               <div class="form-group">
                 <label for="children">Number of children</label>
-                <input type="number" id="children" min="0" max="20" value="0" required>
+
+                <input
+                  type="number"
+                  id="children"
+                  min="0"
+                  max="20"
+                  value="0"
+                  required
+                >
               </div>
 
               <div class="form-group">
                 <label for="bedrooms">Bedrooms needed</label>
-                <input type="number" id="bedrooms" min="0" max="10" value="1" required>
+
+                <input
+                  type="number"
+                  id="bedrooms"
+                  min="0"
+                  max="10"
+                  value="1"
+                  required
+                >
               </div>
 
               <div class="form-group">
-                <label for="monthly-income">Monthly income before taxes ($)</label>
-                <input type="number" id="monthly-income" min="0" step="0.01" placeholder="0" required>
+                <label for="monthly-income">
+                  Monthly income before taxes ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="monthly-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  required
+                >
               </div>
 
               <div class="form-group">
-                <label for="other-income">Benefits and other monthly income ($)</label>
-                <input type="number" id="other-income" min="0" step="0.01" placeholder="0" value="0">
+                <label for="other-income">
+                  Benefits and other monthly income ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="other-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
               <div class="form-group">
-                <label for="monthly-expenses">Monthly expenses ($)</label>
-                <input type="number" id="monthly-expenses" min="0" step="0.01" placeholder="0" required>
+                <label for="monthly-expenses">
+                  Monthly expenses ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="monthly-expenses"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  required
+                >
               </div>
 
               <div class="form-group">
-                <label for="monthly-rent">Estimated monthly rent ($)</label>
-                <input type="number" id="monthly-rent" min="0" step="0.01" placeholder="0" value="0">
+                <label for="monthly-rent">
+                  Estimated monthly rent ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="monthly-rent"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
               <div class="form-group">
-                <label for="security-deposit">Security deposit ($)</label>
-                <input type="number" id="security-deposit" min="0" step="0.01" placeholder="0" value="0">
+                <label for="security-deposit">
+                  Security deposit ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="security-deposit"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
               <div class="form-group">
-                <label for="moving-costs">Moving costs ($)</label>
-                <input type="number" id="moving-costs" min="0" step="0.01" placeholder="0" value="0">
+                <label for="moving-costs">
+                  Moving costs ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="moving-costs"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
               <div class="form-group">
-                <label for="utility-deposits">Utility deposits ($)</label>
-                <input type="number" id="utility-deposits" min="0" step="0.01" placeholder="0" value="0">
+                <label for="utility-deposits">
+                  Utility deposits ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="utility-deposits"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
               <div class="form-group">
-                <label for="available-savings">Money available for move-in ($)</label>
-                <input type="number" id="available-savings" min="0" step="0.01" placeholder="0" value="0">
+                <label for="available-savings">
+                  Money available for move-in ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="available-savings"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                  value="0"
+                >
               </div>
 
             </div>
@@ -248,8 +484,10 @@
           </div>
 
         </div>
+
       </div>
     </section>
+
 
     <!-- HOW IT WORKS -->
     <section id="how-it-works" class="how-section">
@@ -257,6 +495,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">HOW HOMEWARD AI WORKS</p>
+
           <h2>One step at a time.</h2>
         </div>
 
@@ -264,6 +503,7 @@
 
           <article class="feature-card">
             <h3>1. Understand Your Situation</h3>
+
             <p>
               Identify immediate needs, household circumstances,
               accessibility needs, and financial considerations.
@@ -272,6 +512,7 @@
 
           <article class="feature-card">
             <h3>2. Explore Your Options</h3>
+
             <p>
               Find relevant housing programs, emergency resources,
               financial assistance, and alternative pathways.
@@ -280,6 +521,7 @@
 
           <article class="feature-card">
             <h3>3. Take Practical Steps</h3>
+
             <p>
               Understand application processes, required documents,
               contacts, and questions to ask providers.
@@ -288,6 +530,7 @@
 
           <article class="feature-card">
             <h3>4. Keep Moving Forward</h3>
+
             <p>
               Navigate follow-ups, housing barriers, tenant resources,
               and steps toward maintaining stable housing.
@@ -295,8 +538,10 @@
           </article>
 
         </div>
+
       </div>
     </section>
+
 
     <!-- PRINCIPLES -->
     <section id="principles" class="principles-section">
@@ -304,6 +549,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">OUR COMMITMENT</p>
+
           <h2>Built around dignity, accuracy, and access.</h2>
         </div>
 
@@ -311,6 +557,7 @@
 
           <article class="feature-card">
             <h3>Free Access</h3>
+
             <p>
               Essential housing navigation information should be
               accessible without a subscription or payment.
@@ -319,6 +566,7 @@
 
           <article class="feature-card">
             <h3>Accurate Information</h3>
+
             <p>
               Program rules, application links, eligibility,
               and availability should be verified and clearly labeled.
@@ -327,6 +575,7 @@
 
           <article class="feature-card">
             <h3>No False Promises</h3>
+
             <p>
               Resources are not guarantees of funding, placement,
               eligibility, or immediate housing availability.
@@ -335,6 +584,7 @@
 
           <article class="feature-card">
             <h3>Respect and Privacy</h3>
+
             <p>
               People deserve clear information without judgment,
               unnecessary personal questions, or pressure to disclose
@@ -343,8 +593,10 @@
           </article>
 
         </div>
+
       </div>
     </section>
+
 
     <!-- DEVELOPMENT -->
     <section id="development" class="development-section">
@@ -352,6 +604,7 @@
 
         <div class="section-heading">
           <p class="eyebrow">A GROWING PROJECT</p>
+
           <h2>Starting locally. Building for everyone.</h2>
         </div>
 
@@ -378,9 +631,11 @@
 
   </main>
 
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
+
       <h2>HOMEWARD AI</h2>
 
       <p>
@@ -397,8 +652,10 @@
       <p class="copyright">
         &copy; 2026 HOMEWARD AI. All rights reserved.
       </p>
+
     </div>
   </footer>
+
 
   <!-- JAVASCRIPT FILES -->
   <script src="resources.js"></script>

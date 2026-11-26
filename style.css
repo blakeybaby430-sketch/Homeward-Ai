@@ -1,18 +1,75 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =====================================
+   HOMEWARD AI - BRAND COLORS
+   Mulberry, Lavender & Merlot
+===================================== */
+
+:root {
+  --mulberry: #653B61;
+  --merlot: #652D43;
+  --dusty-lavender: #A99AAF;
+  --muted-orchid: #C2A9BE;
+  --soft-cream: #F9F5F2;
+
+  --page-background: #F4EFF3;
+  --card-background: #FBF8F7;
+  --deep-plum: #382C3A;
+  --reddish-brown: #704B49;
+
+  --body-text: #514751;
+  --muted-text: #776C78;
+  --border-color: #E3D9E3;
+  --soft-lavender: #EEE7EF;
+
+  --shadow-soft: 0 4px 16px rgba(73, 51, 75, 0.07);
+  --shadow-hover: 0 8px 22px rgba(73, 51, 75, 0.12);
+
+  --radius-card: 16px;
+  --radius-button: 11px;
+  --radius-input: 10px;
+}
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 25px;
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  color: #252936;
-  background: #ffffff;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--body-text);
+  background: var(--page-background);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--deep-plum);
+  line-height: 1.3;
+}
+
+h4,
+h5,
+h6 {
+  color: var(--deep-plum);
+  line-height: 1.4;
+}
+
+p {
+  overflow-wrap: anywhere;
 }
 
 .container,
@@ -21,105 +78,170 @@ body {
   margin: 0 auto;
 }
 
+/* =====================================
+   HEADER AND NAVIGATION
+===================================== */
+
 header {
-  background: #20283b;
-  color: #ffffff;
-  padding: 24px 0;
+  background: var(--mulberry);
+  color: var(--soft-cream);
+  padding: 27px 0;
+  box-shadow: 0 4px 16px rgba(56, 44, 58, 0.13);
 }
 
 header h1 {
   margin: 0;
-  font-size: 2rem;
-  letter-spacing: 2px;
+  color: var(--soft-cream);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  letter-spacing: 1px;
 }
 
 header p {
-  margin: 2px 0 14px;
-  color: #d9deea;
+  margin: 5px 0 18px;
+  color: #E8DDE7;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 12px 22px;
 }
 
 nav a {
-  color: #ffffff;
+  color: #F9F5F2;
   text-decoration: none;
   font-weight: 600;
+  font-size: 0.94rem;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
-  text-decoration: underline;
+  color: var(--muted-orchid);
+  text-decoration: none;
 }
 
+nav a:focus-visible {
+  outline: 2px solid var(--soft-cream);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* =====================================
+   SECTIONS AND HEADINGS
+===================================== */
+
 section {
-  padding: 55px 0;
+  padding: 65px 0;
 }
 
 section h2 {
-  color: #20283b;
-  font-size: 2rem;
+  color: var(--mulberry);
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
   line-height: 1.25;
   margin-top: 0;
+  margin-bottom: 18px;
 }
 
+section h3 {
+  color: var(--deep-plum);
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
 .hero {
-  background: #eef1f7;
-  padding: 85px 0;
+  background: linear-gradient(
+    135deg,
+    #EEE5EF 0%,
+    #F4EFF3 55%,
+    #F9F5F2 100%
+  );
+  padding: 95px 0;
 }
 
 .hero h2 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--mulberry);
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
   max-width: 850px;
+  line-height: 1.2;
 }
 
 .hero p {
   max-width: 760px;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--body-text);
 }
+
+/* =====================================
+   BUTTONS
+===================================== */
 
 .btn,
 button.btn {
   display: inline-block;
-  background: #344b70;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 13px 22px;
+  background: var(--merlot);
+  color: #FFFFFF;
+  border: 1px solid var(--merlot);
+  border-radius: var(--radius-button);
+  padding: 13px 23px;
   margin-top: 12px;
-  font: inherit;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn:hover,
 button.btn:hover {
-  background: #243752;
+  background: var(--mulberry);
+  border-color: var(--mulberry);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
+
+.btn:focus-visible,
+button.btn:focus-visible {
+  outline: 3px solid var(--dusty-lavender);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   MISSION SECTION
+===================================== */
 
 #mission {
-  background: #ffffff;
+  background: var(--card-background);
 }
 
+/* =====================================
+   HOUSING FINDER
+===================================== */
+
 .finder-section {
-  background: #f4f5f8;
+  background: var(--page-background);
 }
 
 .finder-controls {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 15px;
-  margin: 25px 0;
+  gap: 18px;
+  margin: 28px 0;
 }
 
 .finder-controls label,
 .calculator-grid label {
   display: block;
   font-weight: 700;
-  margin-bottom: 6px;
+  color: var(--deep-plum);
+  margin-bottom: 7px;
 }
 
 .finder-controls input,
@@ -127,37 +249,51 @@ button.btn:hover {
 .calculator-grid input,
 .calculator-grid select {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid #c9ced8;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #252936;
-  font: inherit;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  background: var(--card-background);
+  color: var(--deep-plum);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.96rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .finder-controls input:focus,
 .finder-controls select:focus,
 .calculator-grid input:focus,
 .calculator-grid select:focus {
-  outline: 2px solid #526d98;
+  outline: 2px solid var(--dusty-lavender);
   outline-offset: 2px;
+  border-color: var(--mulberry);
 }
 
+/* =====================================
+   RESOURCE CARDS
+===================================== */
+
 .resource-card {
-  background: #ffffff;
-  border: 1px solid #dce0e8;
-  border-radius: 10px;
-  padding: 24px;
-  margin: 18px 0;
-  box-shadow: 0 2px 8px rgba(25, 35, 55, 0.05);
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 26px;
+  margin: 20px 0;
+  box-shadow: var(--shadow-soft);
   overflow-wrap: anywhere;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .resource-card h3 {
-  margin: 0 0 8px;
-  color: #20283b;
-  font-size: 1.3rem;
+  margin: 0 0 10px;
+  color: var(--mulberry);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
 }
 
 .resource-card p {
@@ -166,97 +302,114 @@ button.btn:hover {
 
 .resource-category,
 .resource-verified {
-  color: #596274;
-  font-size: 0.92rem;
+  color: var(--muted-text);
+  font-size: 0.9rem;
 }
 
 .resource-card a {
   display: inline-block;
-  color: #294d80;
+  color: var(--merlot);
   font-weight: 700;
   margin: 10px 14px 0 0;
+  text-decoration: underline;
+  text-decoration-color: var(--muted-orchid);
+  text-underline-offset: 3px;
 }
 
 .resource-card a:hover {
-  text-decoration: none;
+  color: var(--mulberry);
+  text-decoration-thickness: 2px;
 }
 
 .notice {
-  background: #ffffff;
-  border-left: 4px solid #526d98;
-  padding: 16px 18px;
-  margin: 20px 0;
+  background: #EEE7EF;
+  border-left: 5px solid var(--mulberry);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 21px;
+  margin: 22px 0;
+  color: var(--deep-plum);
 }
 
-/* HOUSING ASSESSMENT */
+/* =====================================
+   HOUSING ASSESSMENT
+===================================== */
 
 .assessment-section {
-  background: #f4f5f8;
+  background: var(--page-background);
 }
 
 .assessment-container {
   max-width: 850px;
   margin: 30px auto 0;
-  background: #ffffff;
-  border: 1px solid #dce0e8;
-  border-radius: 12px;
-  padding: 28px;
-  box-shadow: 0 3px 12px rgba(25, 35, 55, 0.06);
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
 }
 
 .assessment-progress {
   height: 9px;
-  background: #e5e8ef;
+  background: #E7DFE8;
   border-radius: 20px;
   overflow: hidden;
-  margin: 15px 0 25px;
+  margin: 17px 0 28px;
 }
 
 .assessment-progress-bar {
   height: 100%;
-  background: #526d98;
+  background: linear-gradient(
+    90deg,
+    var(--mulberry),
+    var(--merlot)
+  );
   border-radius: 20px;
-  transition: width 0.2s ease;
+  transition: width 0.25s ease;
 }
 
 .assessment-option {
   display: block;
   width: 100%;
-  min-height: 54px;
-  padding: 14px 18px;
-  margin: 10px 0;
-  border: 2px solid #d4d9e3;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #252936;
-  font: inherit;
+  min-height: 56px;
+  padding: 15px 19px;
+  margin: 11px 0;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--deep-plum);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.97rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .assessment-option:hover {
-  background: #f0f3f9;
-  border-color: #526d98;
+  background: #F2ECF3;
+  border-color: var(--dusty-lavender);
 }
 
 .assessment-option.selected,
 .assessment-option[aria-pressed="true"] {
-  background: #e3eaf5;
-  border: 2px solid #344b70;
-  color: #20283b;
-  box-shadow: inset 5px 0 0 #344b70;
+  background: #EAE1EB;
+  border: 2px solid var(--mulberry);
+  color: var(--deep-plum);
+  box-shadow: inset 5px 0 0 var(--mulberry);
 }
 
 .assessment-option:focus-visible {
-  outline: 3px solid #526d98;
+  outline: 3px solid var(--dusty-lavender);
   outline-offset: 3px;
 }
 
 .assessment-container button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 .assessment-container .btn {
@@ -264,7 +417,7 @@ button.btn:hover {
 }
 
 .assessment-container h3 {
-  color: #20283b;
+  color: var(--mulberry);
 }
 
 .assessment-container p {
@@ -275,20 +428,22 @@ button.btn:hover {
   margin: 18px 0;
 }
 
-/* EXHAUST EVERY AVENUE */
+/* =====================================
+   EXHAUST EVERY AVENUE
+===================================== */
 
 .pathways-section {
-  background: #ffffff;
+  background: var(--card-background);
 }
 
 .pathways-container {
   max-width: 900px;
   margin: 30px auto 0;
-  background: #f4f5f8;
-  border: 1px solid #dce0e8;
-  border-radius: 12px;
-  padding: 28px;
-  box-shadow: 0 3px 12px rgba(25, 35, 55, 0.05);
+  background: #F3EDF3;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
 }
 
 .pathway-intro {
@@ -296,54 +451,56 @@ button.btn:hover {
 }
 
 .pathway-intro h3 {
-  color: #20283b;
-  font-size: 1.45rem;
-  margin: 0 0 8px;
+  color: var(--mulberry);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  margin: 0 0 10px;
 }
 
 .pathway-intro p {
-  color: #596274;
+  color: var(--body-text);
   margin: 0;
 }
 
 #pathway-form {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 22px;
 }
 
 .pathway-question {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
 
 .pathway-question label {
-  color: #20283b;
+  color: var(--deep-plum);
   font-weight: 700;
 }
 
 .pathway-question select {
   width: 100%;
-  min-height: 50px;
-  padding: 11px 13px;
-  border: 1px solid #c9ced8;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #252936;
-  font: inherit;
+  min-height: 51px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  background: var(--card-background);
+  color: var(--deep-plum);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.96rem;
   cursor: pointer;
 }
 
 .pathway-question select:focus {
-  outline: 2px solid #526d98;
+  outline: 2px solid var(--dusty-lavender);
   outline-offset: 2px;
-  border-color: #526d98;
+  border-color: var(--mulberry);
 }
 
 #pathway-form .btn {
   justify-self: start;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 #pathway-results {
@@ -352,34 +509,35 @@ button.btn:hover {
 }
 
 #pathway-results h3 {
-  color: #20283b;
-  font-size: 1.55rem;
-  margin-bottom: 8px;
+  color: var(--mulberry);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  margin-bottom: 10px;
 }
 
 #pathway-results h4 {
-  color: #344b70;
+  color: var(--merlot);
   font-size: 1.12rem;
   margin: 28px 0 12px;
 }
 
 #pathway-results > p {
-  color: #596274;
+  color: var(--body-text);
 }
 
 .pathway-card {
-  background: #ffffff;
-  border: 1px solid #dce0e8;
-  border-left: 4px solid #526d98;
-  border-radius: 9px;
-  padding: 20px;
-  margin: 14px 0;
-  box-shadow: 0 2px 7px rgba(25, 35, 55, 0.04);
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--dusty-lavender);
+  border-radius: 12px;
+  padding: 22px;
+  margin: 15px 0;
+  box-shadow: 0 2px 9px rgba(73, 51, 75, 0.05);
 }
 
 .pathway-card h4 {
-  color: #20283b !important;
-  margin: 0 0 8px !important;
+  color: var(--mulberry) !important;
+  margin: 0 0 9px !important;
 }
 
 .pathway-card p {
@@ -387,104 +545,152 @@ button.btn:hover {
 }
 
 #pathway-results .resource-card {
-  margin: 15px 0;
+  margin: 16px 0;
 }
 
 #pathway-results .notice {
-  border-radius: 7px;
+  border-radius: 0 12px 12px 0;
   margin-top: 28px;
 }
 
 #pathway-results .notice h4 {
   margin-top: 0;
-  color: #344b70;
+  color: var(--mulberry);
 }
 
 #pathway-results .notice p:last-child {
   margin-bottom: 0;
 }
 
-/* AFFORDABILITY CALCULATOR */
+/* =====================================
+   AFFORDABILITY CALCULATOR
+===================================== */
 
 .calculator-section {
-  background: #ffffff;
+  background: var(--page-background);
 }
 
 .calculator-group {
-  margin: 32px 0;
+  margin: 34px 0;
 }
 
 .calculator-group h3 {
-  color: #344b70;
-  border-bottom: 1px solid #dce0e8;
-  padding-bottom: 8px;
+  color: var(--mulberry);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 11px;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .calculator-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 #calculator-result {
-  background: #f4f5f8;
-  border: 1px solid #dce0e8;
-  border-radius: 10px;
-  padding: 24px;
+  background: #EAE1EB;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 26px;
   margin-top: 30px;
+  box-shadow: var(--shadow-soft);
 }
 
 #calculator-result h3 {
-  color: #20283b;
+  color: var(--mulberry);
 }
 
 #calculator-result h4 {
-  color: #344b70;
+  color: var(--merlot);
   margin-top: 24px;
   margin-bottom: 8px;
 }
 
+/* =====================================
+   HOW IT WORKS
+===================================== */
+
 #how-it-works {
-  background: #eef1f7;
+  background: #EEE7EF;
 }
 
 #how-it-works li,
 #principles li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding-left: 4px;
 }
+
+/* =====================================
+   PRINCIPLES
+===================================== */
 
 #principles {
-  background: #ffffff;
+  background: var(--card-background);
 }
+
+/* =====================================
+   DEVELOPMENT
+===================================== */
 
 #development {
-  background: #f4f5f8;
+  background: var(--page-background);
 }
 
+/* =====================================
+   FOOTER
+===================================== */
+
 footer {
-  background: #20283b;
-  color: #ffffff;
-  padding: 24px 0;
+  background: var(--mulberry);
+  color: var(--soft-cream);
+  padding: 30px 0;
   text-align: center;
 }
 
 footer p {
   margin: 0;
+  color: #E8DDE7;
+  font-size: 0.92rem;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-color: var(--dusty-lavender);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
 
 @media (max-width: 650px) {
+  header {
+    padding: 22px 0;
+  }
+
   header h1 {
-    font-size: 1.7rem;
+    font-size: 1.8rem;
   }
 
   nav {
-    gap: 12px;
+    gap: 13px 16px;
+  }
+
+  nav a {
+    font-size: 0.88rem;
   }
 
   section {
-    padding: 40px 0;
+    padding: 45px 0;
   }
 
   .finder-controls,
@@ -493,15 +699,23 @@ footer p {
   }
 
   .hero {
-    padding: 60px 0;
+    padding: 65px 0;
+  }
+
+  .hero h2 {
+    font-size: 2.35rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
   }
 
   .assessment-container {
-    padding: 18px;
+    padding: 20px;
   }
 
   .pathways-container {
-    padding: 18px;
+    padding: 20px;
   }
 
   #pathway-form .btn {
@@ -510,6 +724,29 @@ footer p {
   }
 
   .pathway-card {
-    padding: 16px;
+    padding: 17px;
+  }
+
+  .resource-card {
+    padding: 20px;
+  }
+
+  #calculator-result {
+    padding: 20px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

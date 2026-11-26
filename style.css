@@ -1,10 +1,9 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
-/* =====================================
-   HOMEWARD AI - BRAND COLORS
-   Mulberry, Lavender & Merlot
-===================================== */
+/* ==========================================
+   HOMEWARD AI
+   Brand identity and website styling
+   Mulberry, Lavender, Merlot & Soft Cream
+========================================== */
 
 :root {
   --mulberry: #653B61;
@@ -31,9 +30,9 @@
   --radius-input: 10px;
 }
 
-/* =====================================
+/* ==========================================
    GENERAL STYLING
-===================================== */
+========================================== */
 
 * {
   box-sizing: border-box;
@@ -41,13 +40,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 25px;
+  scroll-padding-top: 30px;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-  font-size: 16px;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--body-text);
   background: var(--page-background);
@@ -55,17 +54,13 @@ body {
 
 h1,
 h2,
-h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  color: var(--deep-plum);
-  line-height: 1.3;
-}
-
+h3,
 h4,
 h5,
 h6 {
+  font-family: "Playfair Display", Georgia, serif;
   color: var(--deep-plum);
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 p {
@@ -78,124 +73,274 @@ p {
   margin: 0 auto;
 }
 
-/* =====================================
-   HEADER AND NAVIGATION
-===================================== */
-
-header {
-  background: var(--mulberry);
-  color: var(--soft-cream);
-  padding: 27px 0;
-  box-shadow: 0 4px 16px rgba(56, 44, 58, 0.13);
+a {
+  color: var(--merlot);
 }
 
-header h1 {
-  margin: 0;
-  color: var(--soft-cream);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.9rem, 4vw, 2.4rem);
-  letter-spacing: 1px;
+a:hover {
+  color: var(--mulberry);
 }
 
-header p {
-  margin: 5px 0 18px;
-  color: #E8DDE7;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-nav {
+/* ==========================================
+   HEADER AND BRANDING
+========================================== */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: rgba(249, 245, 242, 0.97);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 3px 14px rgba(56, 44, 58, 0.06);
+  padding: 14px 0;
+}
+
+.header-content {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
 
-nav a {
-  color: #F9F5F2;
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
   text-decoration: none;
+}
+
+.brand-emblem {
+  width: 57px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--soft-lavender);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+}
+
+.brand-emblem svg {
+  display: block;
+  width: 47px;
+  height: 47px;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-name {
+  color: var(--deep-plum);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
   font-weight: 600;
-  font-size: 0.94rem;
-  transition: color 0.2s ease;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-nav a:hover {
-  color: var(--muted-orchid);
+.brand-name span {
+  color: var(--dusty-lavender);
+  font-size: 0.85em;
+  letter-spacing: 2px;
+}
+
+.brand-tagline {
+  color: var(--reddish-brown);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Navigation */
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.site-header nav a {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 20px;
+  color: var(--deep-plum);
+  font-size: 12px;
+  font-weight: 600;
   text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-nav a:focus-visible {
-  outline: 2px solid var(--soft-cream);
-  outline-offset: 5px;
-  border-radius: 3px;
+.site-header nav a:hover {
+  background: var(--soft-lavender);
+  color: var(--mulberry);
 }
 
-/* =====================================
+/* ==========================================
    SECTIONS AND HEADINGS
-===================================== */
+========================================== */
 
 section {
-  padding: 65px 0;
+  padding: 70px 0;
 }
 
 section h2 {
+  margin: 0 0 18px;
   color: var(--mulberry);
-  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
   line-height: 1.25;
-  margin-top: 0;
-  margin-bottom: 18px;
 }
 
 section h3 {
   color: var(--deep-plum);
 }
 
-/* =====================================
+.section-heading {
+  max-width: 780px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  margin-bottom: 14px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted-text);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--merlot);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+/* ==========================================
    HERO SECTION
-===================================== */
+========================================== */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(
     135deg,
     #EEE5EF 0%,
     #F4EFF3 55%,
     #F9F5F2 100%
   );
-  padding: 95px 0;
+  padding: 100px 0;
 }
 
-.hero h2 {
-  color: var(--mulberry);
-  font-size: clamp(2.3rem, 5vw, 3.5rem);
+.hero .container {
+  position: relative;
+}
+
+.hero h1 {
   max-width: 850px;
-  line-height: 1.2;
+  margin: 0 0 22px;
+  color: var(--mulberry);
+  font-size: clamp(2.4rem, 5vw, 3.7rem);
+  line-height: 1.17;
 }
 
-.hero p {
+.hero-description {
   max-width: 760px;
-  font-size: 1.08rem;
+  margin: 0;
   color: var(--body-text);
+  font-size: 1.08rem;
+  line-height: 1.8;
 }
 
-/* =====================================
-   BUTTONS
-===================================== */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
 
-.btn,
-button.btn {
-  display: inline-block;
-  background: var(--merlot);
-  color: #FFFFFF;
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.button,
+button.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  padding: 12px 23px;
   border: 1px solid var(--merlot);
   border-radius: var(--radius-button);
-  padding: 13px 23px;
-  margin-top: 12px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 0.96rem;
+  background: var(--merlot);
+  color: #FFFFFF;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.92rem;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background 0.2s ease,
+    border-color 0.2s ease,
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.button:hover,
+button.button:hover {
+  background: var(--mulberry);
+  border-color: var(--mulberry);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.button.secondary {
+  background: transparent;
+  border-color: var(--mulberry);
+  color: var(--mulberry);
+}
+
+.button.secondary:hover {
+  background: var(--soft-lavender);
+  color: var(--mulberry);
+}
+
+/* Compatibility with existing JavaScript buttons */
+
+.btn,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 11px 21px;
+  margin-top: 10px;
+  border: 1px solid var(--merlot);
+  border-radius: var(--radius-button);
+  background: var(--merlot);
+  color: #FFFFFF;
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .btn:hover,
@@ -207,26 +352,28 @@ button.btn:hover {
   box-shadow: var(--shadow-soft);
 }
 
-.btn:focus-visible,
-button.btn:focus-visible {
-  outline: 3px solid var(--dusty-lavender);
-  outline-offset: 3px;
-}
-
-/* =====================================
+/* ==========================================
    MISSION SECTION
-===================================== */
+========================================== */
 
-#mission {
+.mission-section {
   background: var(--card-background);
 }
 
-/* =====================================
-   HOUSING FINDER
-===================================== */
+.mission-section .container > p {
+  max-width: 900px;
+}
+
+/* ==========================================
+   HOUSING RESOURCE FINDER
+========================================== */
 
 .finder-section {
   background: var(--page-background);
+}
+
+#housing-finder {
+  margin-top: 25px;
 }
 
 .finder-controls {
@@ -237,17 +384,22 @@ button.btn:focus-visible {
 }
 
 .finder-controls label,
-.calculator-grid label {
+.calculator-grid label,
+.form-group label {
   display: block;
-  font-weight: 700;
-  color: var(--deep-plum);
   margin-bottom: 7px;
+  color: var(--deep-plum);
+  font-size: 0.91rem;
+  font-weight: 700;
 }
 
 .finder-controls input,
 .finder-controls select,
 .calculator-grid input,
-.calculator-grid select {
+.calculator-grid select,
+.form-group input,
+.form-group select,
+.pathway-question select {
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
@@ -255,32 +407,40 @@ button.btn:focus-visible {
   border-radius: var(--radius-input);
   background: var(--card-background);
   color: var(--deep-plum);
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 0.96rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.94rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .finder-controls input:focus,
 .finder-controls select:focus,
 .calculator-grid input:focus,
-.calculator-grid select:focus {
+.calculator-grid select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.pathway-question select:focus {
   outline: 2px solid var(--dusty-lavender);
   outline-offset: 2px;
   border-color: var(--mulberry);
 }
 
-/* =====================================
+#resource-count {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+/* ==========================================
    RESOURCE CARDS
-===================================== */
+========================================== */
 
 .resource-card {
+  margin: 20px 0;
+  padding: 26px;
+  overflow-wrap: anywhere;
   background: var(--card-background);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  padding: 26px;
-  margin: 20px 0;
   box-shadow: var(--shadow-soft);
-  overflow-wrap: anywhere;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -292,7 +452,7 @@ button.btn:focus-visible {
 .resource-card h3 {
   margin: 0 0 10px;
   color: var(--mulberry);
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 1.4rem;
 }
 
@@ -303,14 +463,14 @@ button.btn:focus-visible {
 .resource-category,
 .resource-verified {
   color: var(--muted-text);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .resource-card a {
   display: inline-block;
+  margin: 10px 14px 0 0;
   color: var(--merlot);
   font-weight: 700;
-  margin: 10px 14px 0 0;
   text-decoration: underline;
   text-decoration-color: var(--muted-orchid);
   text-underline-offset: 3px;
@@ -322,17 +482,17 @@ button.btn:focus-visible {
 }
 
 .notice {
-  background: #EEE7EF;
+  margin: 22px 0;
+  padding: 18px 21px;
+  background: var(--soft-lavender);
   border-left: 5px solid var(--mulberry);
   border-radius: 0 12px 12px 0;
-  padding: 18px 21px;
-  margin: 22px 0;
   color: var(--deep-plum);
 }
 
-/* =====================================
-   HOUSING ASSESSMENT
-===================================== */
+/* ==========================================
+   GUIDED HOUSING ASSESSMENT
+========================================== */
 
 .assessment-section {
   background: var(--page-background);
@@ -341,19 +501,19 @@ button.btn:focus-visible {
 .assessment-container {
   max-width: 850px;
   margin: 30px auto 0;
+  padding: 32px;
   background: var(--card-background);
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  padding: 32px;
   box-shadow: var(--shadow-soft);
 }
 
 .assessment-progress {
   height: 9px;
+  margin: 17px 0 28px;
+  overflow: hidden;
   background: #E7DFE8;
   border-radius: 20px;
-  overflow: hidden;
-  margin: 17px 0 28px;
 }
 
 .assessment-progress-bar {
@@ -371,25 +531,22 @@ button.btn:focus-visible {
   display: block;
   width: 100%;
   min-height: 56px;
-  padding: 15px 19px;
   margin: 11px 0;
+  padding: 15px 19px;
+  background: #FFFFFF;
   border: 1.5px solid var(--border-color);
   border-radius: 12px;
-  background: #FFFFFF;
   color: var(--deep-plum);
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 0.97rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.96rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .assessment-option:hover {
-  background: #F2ECF3;
+  background: var(--soft-lavender);
   border-color: var(--dusty-lavender);
 }
 
@@ -399,21 +556,6 @@ button.btn:focus-visible {
   border: 2px solid var(--mulberry);
   color: var(--deep-plum);
   box-shadow: inset 5px 0 0 var(--mulberry);
-}
-
-.assessment-option:focus-visible {
-  outline: 3px solid var(--dusty-lavender);
-  outline-offset: 3px;
-}
-
-.assessment-container button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.assessment-container .btn {
-  margin-right: 10px;
 }
 
 .assessment-container h3 {
@@ -428,9 +570,15 @@ button.btn:focus-visible {
   margin: 18px 0;
 }
 
-/* =====================================
+.assessment-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================
    EXHAUST EVERY AVENUE
-===================================== */
+========================================== */
 
 .pathways-section {
   background: var(--card-background);
@@ -439,10 +587,10 @@ button.btn:focus-visible {
 .pathways-container {
   max-width: 900px;
   margin: 30px auto 0;
+  padding: 32px;
   background: #F3EDF3;
   border: 1px solid var(--border-color);
   border-radius: 18px;
-  padding: 32px;
   box-shadow: var(--shadow-soft);
 }
 
@@ -451,15 +599,15 @@ button.btn:focus-visible {
 }
 
 .pathway-intro h3 {
-  color: var(--mulberry);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.55rem;
   margin: 0 0 10px;
+  color: var(--mulberry);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.55rem;
 }
 
 .pathway-intro p {
-  color: var(--body-text);
   margin: 0;
+  color: var(--body-text);
 }
 
 #pathway-form {
@@ -479,28 +627,8 @@ button.btn:focus-visible {
   font-weight: 700;
 }
 
-.pathway-question select {
-  width: 100%;
-  min-height: 51px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-input);
-  background: var(--card-background);
-  color: var(--deep-plum);
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 0.96rem;
-  cursor: pointer;
-}
-
-.pathway-question select:focus {
-  outline: 2px solid var(--dusty-lavender);
-  outline-offset: 2px;
-  border-color: var(--mulberry);
-}
-
 #pathway-form .btn {
   justify-self: start;
-  margin-top: 3px;
 }
 
 #pathway-results {
@@ -509,35 +637,31 @@ button.btn:focus-visible {
 }
 
 #pathway-results h3 {
-  color: var(--mulberry);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.65rem;
   margin-bottom: 10px;
+  color: var(--mulberry);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.65rem;
 }
 
 #pathway-results h4 {
+  margin: 28px 0 12px;
   color: var(--merlot);
   font-size: 1.12rem;
-  margin: 28px 0 12px;
-}
-
-#pathway-results > p {
-  color: var(--body-text);
 }
 
 .pathway-card {
+  margin: 15px 0;
+  padding: 22px;
   background: var(--card-background);
   border: 1px solid var(--border-color);
   border-left: 5px solid var(--dusty-lavender);
   border-radius: 12px;
-  padding: 22px;
-  margin: 15px 0;
   box-shadow: 0 2px 9px rgba(73, 51, 75, 0.05);
 }
 
 .pathway-card h4 {
-  color: var(--mulberry) !important;
   margin: 0 0 9px !important;
+  color: var(--mulberry) !important;
 }
 
 .pathway-card p {
@@ -548,197 +672,274 @@ button.btn:focus-visible {
   margin: 16px 0;
 }
 
-#pathway-results .notice {
-  border-radius: 0 12px 12px 0;
-  margin-top: 28px;
-}
-
-#pathway-results .notice h4 {
-  margin-top: 0;
-  color: var(--mulberry);
-}
-
-#pathway-results .notice p:last-child {
-  margin-bottom: 0;
-}
-
-/* =====================================
+/* ==========================================
    AFFORDABILITY CALCULATOR
-===================================== */
+========================================== */
 
 .calculator-section {
   background: var(--page-background);
 }
 
-.calculator-group {
-  margin: 34px 0;
-}
-
-.calculator-group h3 {
-  color: var(--mulberry);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 11px;
-  font-family: 'Playfair Display', Georgia, serif;
+.calculator-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 30px;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
 }
 
 .calculator-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  margin-bottom: 25px;
 }
 
+.form-group {
+  min-width: 0;
+}
+
+#calculator-results,
 #calculator-result {
+  margin-top: 30px;
+  padding: 25px;
   background: #EAE1EB;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  padding: 26px;
-  margin-top: 30px;
-  box-shadow: var(--shadow-soft);
 }
 
+#calculator-results h3,
 #calculator-result h3 {
   color: var(--mulberry);
 }
 
+#calculator-results h4,
 #calculator-result h4 {
-  color: var(--merlot);
   margin-top: 24px;
   margin-bottom: 8px;
+  color: var(--merlot);
 }
 
-/* =====================================
-   HOW IT WORKS
-===================================== */
+/* ==========================================
+   HOW IT WORKS AND PRINCIPLES
+========================================== */
 
-#how-it-works {
-  background: #EEE7EF;
+.how-section {
+  background: var(--soft-lavender);
 }
 
-#how-it-works li,
-#principles li {
-  margin-bottom: 12px;
-  padding-left: 4px;
-}
-
-/* =====================================
-   PRINCIPLES
-===================================== */
-
-#principles {
+.principles-section {
   background: var(--card-background);
 }
 
-/* =====================================
-   DEVELOPMENT
-===================================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
 
-#development {
+.feature-card {
+  padding: 25px;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.feature-card h3 {
+  margin-top: 0;
+  color: var(--mulberry);
+  font-size: 1.25rem;
+}
+
+.feature-card p {
+  margin-bottom: 0;
+}
+
+.principles-section .feature-card {
+  background: #F8F3F7;
+}
+
+/* ==========================================
+   DEVELOPMENT SECTION
+========================================== */
+
+.development-section {
   background: var(--page-background);
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+.development-section .container > p {
+  max-width: 900px;
+}
 
-footer {
+/* ==========================================
+   FOOTER
+========================================== */
+
+.site-footer {
+  padding: 42px 0 28px;
   background: var(--mulberry);
   color: var(--soft-cream);
-  padding: 30px 0;
   text-align: center;
 }
 
-footer p {
-  margin: 0;
+.site-footer h2 {
+  margin: 0 0 12px;
+  color: var(--soft-cream);
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: 1.5px;
+}
+
+.site-footer p {
+  margin: 10px auto;
   color: #E8DDE7;
   font-size: 0.92rem;
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
+.site-footer .footer-note {
+  max-width: 680px;
+  margin: 22px auto;
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+.site-footer .copyright {
+  margin-top: 25px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ==========================================
+   ACCESSIBILITY AND INTERACTION
+========================================== */
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline-color: var(--dusty-lavender);
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--dusty-lavender);
+  outline-offset: 3px;
 }
 
 button:disabled {
   cursor: not-allowed;
+  opacity: 0.55;
 }
 
-/* =====================================
-   MOBILE RESPONSIVENESS
-===================================== */
+[aria-live] {
+  overflow-wrap: anywhere;
+}
 
-@media (max-width: 650px) {
-  header {
-    padding: 22px 0;
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 900px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
   }
 
-  header h1 {
-    font-size: 1.8rem;
-  }
-
-  nav {
-    gap: 13px 16px;
-  }
-
-  nav a {
-    font-size: 0.88rem;
-  }
-
-  section {
-    padding: 45px 0;
-  }
-
-  .finder-controls,
-  .calculator-grid {
-    grid-template-columns: 1fr;
+  .site-header nav {
+    justify-content: center;
   }
 
   .hero {
-    padding: 65px 0;
+    padding: 75px 0;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+  section {
+    padding: 48px 0;
   }
 
-  .hero h2 {
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-emblem {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand-emblem svg {
+    width: 43px;
+    height: 43px;
+  }
+
+  .site-header nav {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .site-header nav a {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 62px 0;
+  }
+
+  .hero h1 {
     font-size: 2.35rem;
   }
 
-  .hero p {
+  .hero-description {
     font-size: 1rem;
   }
 
-  .assessment-container {
-    padding: 20px;
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .pathways-container {
-    padding: 20px;
-  }
-
-  #pathway-form .btn {
+  .hero-actions .button {
     width: 100%;
-    text-align: center;
   }
 
-  .pathway-card {
-    padding: 17px;
+  .finder-controls,
+  .calculator-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-container,
+  .pathways-container,
+  .calculator-container {
+    padding: 20px;
   }
 
   .resource-card {
     padding: 20px;
   }
 
+  .pathway-card {
+    padding: 17px;
+  }
+
+  #pathway-form .btn {
+    width: 100%;
+  }
+
+  #calculator-results,
   #calculator-result {
     padding: 20px;
   }
 }
 
-/* =====================================
+/* ==========================================
    REDUCED MOTION
-===================================== */
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,

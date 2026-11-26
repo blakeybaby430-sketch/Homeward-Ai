@@ -204,45 +204,6 @@
     ]
   };
 
-  const additionalPathways = [
-    {
-      id: "coordinated-entry",
-      title: "Coordinated Entry and housing assessment",
-      description:
-        "Ask the local Continuum of Care or designated access point about assessment, prioritization, referrals, and available housing pathways. Ask whether your household needs a new assessment or an update."
-    },
-    {
-      id: "direct-applications",
-      title: "Apply directly to affordable housing providers",
-      description:
-        "Do not rely only on a general housing waitlist. Ask individual affordable housing properties about their own applications, eligibility rules, accessible units, and upcoming openings."
-    },
-    {
-      id: "prevention",
-      title: "Homelessness prevention and housing stabilization",
-      description:
-        "Ask about prevention funds, rental arrears assistance, utility assistance, and short-term help that could keep a household housed. Funding and eligibility vary."
-    },
-    {
-      id: "landlord",
-      title: "Alternative landlord and move-in arrangements",
-      description:
-        "Ask about properties with flexible screening, nonprofit landlord partnerships, deposit assistance, rental guarantees, or other lawful move-in support. Never misrepresent income or rental history."
-    },
-    {
-      id: "appeals",
-      title: "Denial reviews, grievances, and escalation",
-      description:
-        "Request the reason for a denial in writing. Ask about reconsideration, appeal, grievance, reasonable accommodation, or supervisor review when applicable. Deadlines and rights depend on the program and situation."
-    },
-    {
-      id: "disability",
-      title: "Disability-related housing access",
-      description:
-        "Ask about accessible units, reasonable accommodations, disability-related preferences, and supportive housing options. A disability does not automatically guarantee a particular placement."
-    }
-  ];
-
   function makeElement(tag, className, content) {
     const element = document.createElement(tag);
 
@@ -348,6 +309,242 @@
     });
   }
 
+  // BUILD ADDITIONAL PATHWAYS BASED ON ALL FOUR ANSWERS.
+
+  function buildAdditionalPathways(household, income, housing, barrier) {
+    const selected = new Map();
+
+    function add(id, title, description) {
+      if (!selected.has(id)) {
+        selected.set(id, {
+          id: id,
+          title: title,
+          description: description
+        });
+      }
+    }
+
+    // GENERAL HOUSING NAVIGATION
+
+    add(
+      "navigation",
+      "Explore more than one housing access point",
+      "Contact 211 and local housing navigation providers. Ask for referrals beyond the first program you are offered, including programs that accept direct applications."
+    );
+
+    // EMERGENCY HOMELESSNESS AND TEMPORARY HOUSING
+
+    if (
+      housing === "homeless" ||
+      housing === "temporary" ||
+      barrier === "shelter"
+    ) {
+      add(
+        "emergency",
+        "Emergency shelter and immediate housing access",
+        "Ask about emergency shelter openings, family or individual placement options, motel or temporary shelter assistance, and alternative safe places to stay. Explain any urgent safety, disability, medical, or household needs."
+      );
+
+      add(
+        "coordinated-entry",
+        "Coordinated Entry and housing assessment",
+        "Ask the local Continuum of Care or designated access point about assessment, prioritization, referrals, available housing pathways, and whether an existing assessment needs to be updated."
+      );
+    }
+
+    // FAMILY-SPECIFIC PATHWAYS
+
+    if (household === "family") {
+      add(
+        "family-housing",
+        "Family-specific shelter and housing programs",
+        "Ask about family shelters, family transitional housing, rapid rehousing, family housing navigation, and programs that can accommodate the entire household. Confirm household-size and bedroom requirements."
+      );
+
+      if (income === "none" || income === "benefits") {
+        add(
+          "family-benefits",
+          "Family assistance and public benefit screening",
+          "Ask whether CalWORKs Homeless Assistance, CalWORKs Housing Support, or other family assistance programs may apply. Confirm household, income, and program-specific eligibility requirements."
+        );
+      }
+    }
+
+    // NO INCOME, FIXED INCOME, OR IRREGULAR INCOME
+
+    if (income === "none") {
+      add(
+        "zero-income",
+        "Housing options for households with no current income",
+        "Ask affordable housing providers and housing agencies how they evaluate zero-income households, what alternative documentation they accept, and whether there are programs that do not require employment income. Do not assume that having no income automatically disqualifies you."
+      );
+
+      add(
+        "income-support",
+        "Public benefits and income-support screening",
+        "Ask about General Assistance, CalWORKs when applicable, Social Security-related benefits when eligible, and other local assistance that may help stabilize your household."
+      );
+    }
+
+    if (income === "benefits" || income === "irregular") {
+      add(
+        "income-documentation",
+        "Alternative income documentation",
+        "Ask providers how they calculate fixed, benefit-based, seasonal, self-employment, or irregular income. Request a list of accepted documents and ask how changes in income affect eligibility."
+      );
+    }
+
+    // PREVENTION AND HOUSING STABILIZATION
+
+    if (
+      housing === "at-risk" ||
+      barrier === "eviction" ||
+      barrier === "deposit" ||
+      barrier === "utilities" ||
+      barrier === "multiple"
+    ) {
+      add(
+        "prevention",
+        "Homelessness prevention and housing stabilization",
+        "Ask about rental arrears assistance, eviction prevention, utility assistance, short-term financial help, and programs that may prevent the loss of current housing. Funding and eligibility vary."
+      );
+    }
+
+    if (housing === "at-risk" || barrier === "eviction") {
+      add(
+        "tenant-legal",
+        "Tenant legal assistance and eviction response",
+        "If you received a notice, court papers, or an eviction filing, contact a qualified tenant legal service promptly. Ask about deadlines, available defenses, mediation, and whether free legal assistance is available."
+      );
+    }
+
+    // AFFORDABLE HOUSING AND MOVE-IN COSTS
+
+    if (
+      housing === "unaffordable" ||
+      barrier === "affordable" ||
+      barrier === "deposit"
+    ) {
+      add(
+        "direct-applications",
+        "Apply directly to affordable housing providers",
+        "Do not rely only on a general housing waitlist. Contact individual affordable housing properties about their own applications, income limits, bedroom sizes, accessible units, and upcoming openings."
+      );
+
+      add(
+        "move-in",
+        "Move-in funding and deposit assistance",
+        "Ask about security deposits, first month's rent, utility deposits, moving expenses, furniture assistance, landlord incentives, and nonprofit move-in funding. Confirm whether assistance requires a referral or an approved housing placement."
+      );
+
+      add(
+        "landlord",
+        "Alternative landlord and screening arrangements",
+        "Ask about affordable properties with flexible screening, nonprofit landlord partnerships, rental guarantees, or other lawful alternatives for applicants with limited income or rental history. Never misrepresent income or rental history."
+      );
+    }
+
+    // DISABILITY AND ACCESSIBILITY
+
+    if (barrier === "disability") {
+      add(
+        "disability-access",
+        "Disability-related housing access and reasonable accommodations",
+        "Ask about accessible units, reasonable accommodations, disability-related preferences, accessible application formats, and supportive housing options. Explain the functional housing accommodation needed without sharing unnecessary private medical information."
+      );
+
+      add(
+        "supportive-housing",
+        "Supportive housing and independent living services",
+        "Ask about supportive housing, independent living services, disability-focused housing navigation, and referral pathways for people who need ongoing support. Confirm program requirements and whether an assessment is needed."
+      );
+
+      add(
+        "accessibility-search",
+        "Search for accessible affordable housing properties",
+        "Contact housing providers directly about step-free entrances, accessible bathrooms, mobility features, communication accommodations, and the process for requesting an accessible unit."
+      );
+    }
+
+    // UNSAFE HOUSING AND SURVIVOR SAFETY
+
+    if (household === "survivor" || housing === "unsafe") {
+      add(
+        "safety-planning",
+        "Confidential safety planning and safe housing",
+        "Contact a qualified domestic violence or survivor service provider about confidential safety planning, emergency shelter, relocation assistance, and safe ways to communicate. Avoid sharing information that could reveal your location to an unsafe person."
+      );
+
+      add(
+        "survivor-housing",
+        "Survivor-specific housing and financial assistance",
+        "Ask about confidential transitional housing, rapid rehousing, relocation funding, and other survivor-focused housing assistance. Ask about eligibility, confidentiality protections, and referral requirements."
+      );
+    }
+
+    // DENIALS, DISPUTES, AND APPEALS
+
+    if (barrier === "denial" || barrier === "multiple") {
+      add(
+        "appeals",
+        "Denial reviews, grievances, and escalation",
+        "Request the reason for a denial in writing. Ask about reconsideration, appeal, grievance, reasonable accommodation, or supervisor review when applicable. Deadlines and rights depend on the program and situation."
+      );
+
+      add(
+        "alternative-programs",
+        "Alternative programs when an application is denied",
+        "Ask the provider which eligibility requirement was not met and whether another property, program, referral route, or funding source may be available. A denial from one program does not automatically mean every housing option is unavailable."
+      );
+    }
+
+    // UTILITY ASSISTANCE
+
+    if (barrier === "utilities") {
+      add(
+        "utility-relief",
+        "Utility relief and shutoff prevention",
+        "Ask about utility payment assistance, energy assistance, shutoff protections, payment arrangements, and emergency utility programs. Contact the utility provider before a shutoff deadline whenever possible."
+      );
+    }
+
+    // MULTIPLE BARRIERS
+
+    if (barrier === "multiple") {
+      add(
+        "parallel-applications",
+        "Pursue multiple housing routes at the same time",
+        "Where program rules allow, pursue several applications and referrals simultaneously instead of waiting for one program to respond before contacting another. Keep a record of contacts, application dates, documents, and follow-up deadlines."
+      );
+    }
+
+    // OTHER OR UNCLEAR CIRCUMSTANCES
+
+    if (housing === "other" || household === "any") {
+      add(
+        "individual-assessment",
+        "Request an individualized housing assessment",
+        "Explain your full situation to a housing navigator and ask which programs fit your household. Ask about options that may not appear on general resource lists, including specialized, local, and referral-based programs."
+      );
+    }
+
+    // KEEP DIRECT APPLICATIONS AVAILABLE FOR LONG-TERM HOUSING SEARCHES.
+
+    if (
+      housing === "homeless" ||
+      housing === "temporary" ||
+      housing === "other"
+    ) {
+      add(
+        "long-term-housing",
+        "Build a longer-term affordable housing plan",
+        "Alongside immediate housing assistance, contact affordable housing providers about public housing, project-based vouchers, income-restricted rentals, and other long-term housing opportunities. Ask about every property-specific waiting list."
+      );
+    }
+
+    return Array.from(selected.values());
+  }
+
   pathwayForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -370,7 +567,8 @@
 
     const scores = Object.create(null);
 
-    // Every household receives a starting point for general navigation.
+    // EVERY HOUSEHOLD GETS A GENERAL NAVIGATION STARTING POINT.
+
     addScore(scores, "sacramento-211", 1);
 
     // HOUSEHOLD COMPOSITION
@@ -532,6 +730,7 @@
     }
 
     if (barrier === "utilities") {
+      addGroupScores(scores, resourceGroups.utilities, 7);
       addScore(scores, "community-resource-project-heap", 9);
       addScore(scores, "salvation-army-utility-rental", 7);
 
@@ -573,37 +772,16 @@
         return originalOrder.get(a.id) - originalOrder.get(b.id);
       });
 
-    // ADDITIONAL HOUSING PATHWAYS
+    // BUILD PATHWAYS FOR THIS SPECIFIC HOUSEHOLD.
 
-    const selectedPathways = additionalPathways.filter(function (pathway) {
-      if (pathway.id === "coordinated-entry") {
-        return true;
-      }
+    const selectedPathways = buildAdditionalPathways(
+      household,
+      income,
+      housing,
+      barrier
+    );
 
-      if (pathway.id === "direct-applications") {
-        return true;
-      }
-
-      if (pathway.id === "prevention") {
-        return ["at-risk", "shelter", "deposit", "utilities", "eviction", "multiple"].includes(housing === "at-risk" ? "at-risk" : barrier);
-      }
-
-      if (pathway.id === "landlord") {
-        return ["affordable", "deposit", "denial", "multiple"].includes(barrier);
-      }
-
-      if (pathway.id === "appeals") {
-        return ["denial", "eviction"].includes(barrier);
-      }
-
-      if (pathway.id === "disability") {
-        return barrier === "disability";
-      }
-
-      return false;
-    });
-
-    // DISPLAY RESULTS
+    // DISPLAY RESULTS.
 
     results.replaceChildren();
 

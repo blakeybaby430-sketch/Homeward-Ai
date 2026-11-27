@@ -143,88 +143,197 @@
     return section;
   }
 
-  function locationMatches(resourceArea, location) {
-    const area = resourceArea.toLowerCase();
-    const place = location.toLowerCase();
+  function addResourceCards(resourceList) {
+    const section = document.createElement("section");
+    section.className = "assessment-result-section matched-resources";
 
-    if (
-      place.includes("sacramento") ||
-      place.includes("rancho cordova") ||
-      place.includes("citrus heights") ||
-      place.includes("elk grove") ||
-      place.includes("fair oaks") ||
-      place.includes("folsom")
-    ) {
-      return (
-        area.includes("sacramento") ||
-        area.includes("california") ||
-        area.includes("northern california")
-      );
+    const heading = document.createElement("h3");
+    heading.textContent = "5. Resources That May Help";
+    section.appendChild(heading);
+
+    const intro = document.createElement("p");
+    intro.textContent =
+      "These resources were selected from the HOMEWARD AI directory based on your answers and the service area listed by each provider.";
+    section.appendChild(intro);
+
+    if (resourceList.length === 0) {
+      const message = document.createElement("p");
+      message.textContent =
+        "We do not currently have matching resources listed for this location and set of needs. Contact 211 for local referrals, and check back as our directory grows.";
+      section.appendChild(message);
+      return section;
     }
 
-    if (place.includes("yolo") || place.includes("davis") ||
-        place.includes("woodland")) {
-      return (
-        area.includes("yolo") ||
-        area.includes("california") ||
-        area.includes("sacramento and yolo")
-      );
-    }
+    resourceList.forEach(function (resource) {
+      const card = document.createElement("article");
+      card.className = "matched-resource-card";
 
-    if (
-      place.includes("california") ||
-      place.includes(", ca") ||
-      place.endsWith(" ca")
-    ) {
-      return (
-        area.includes("california") ||
-        area.includes("northern california")
-      );
-    }
+      const name = document.createElement("h4");
+      name.textContent = resource.name;
+      card.appendChild(name);
 
-    return false;
+      const category = document.createElement("p");
+      category.textContent = resource.category + " | " + resource.area;
+      card.appendChild(category);
+
+      const description = document.createElement("p");
+      description.textContent = resource.description;
+      card.appendChild(description);
+
+      if (resource.whoItMayHelp) {
+        const who = document.createElement("p");
+        who.textContent = "Who it may help: " + resource.whoItMayHelp;
+        card.appendChild(who);
+      }
+
+      if (resource.howToAccess) {
+        const access = document.createElement("p");
+        access.textContent = "How to access: " + resource.howToAccess;
+        card.appendChild(access);
+      }
+
+      if (resource.phone) {
+        const phone = document.createElement("p");
+        phone.textContent = "Contact: " + resource.phone;
+        card.appendChild(phone);
+      }
+
+      if (resource.status) {
+        const status = document.createElement("p");
+        status.textContent = "Program status: " + resource.status;
+        card.appendChild(status);
+      }
+
+      if (resource.availabilityNote) {
+        const availability = document.createElement("p");
+        availability.textContent =
+          "Important: " + resource.availabilityNote;
+        card.appendChild(availability);
+      }
+
+      if (resource.applicationUrl) {
+        const applicationLink = document.createElement("a");
+        applicationLink.href = resource.applicationUrl;
+        applicationLink.textContent = "Visit program website";
+        applicationLink.target = "_blank";
+        applicationLink.rel = "noopener noreferrer";
+        card.appendChild(applicationLink);
+      }
+
+      if (resource.sourceUrl) {
+        const sourceLink = document.createElement("a");
+        sourceLink.href = resource.sourceUrl;
+        sourceLink.textContent = "View information source";
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        card.appendChild(sourceLink);
+      }
+
+      if (resource.lastVerified) {
+        const verified = document.createElement("p");
+        verified.textContent =
+          "Last directory verification: " + resource.lastVerified;
+        card.appendChild(verified);
+      }
+
+      section.appendChild(card);
+    });
+
+    return section;
   }
 
-  function getRelevantResourceIds(data) {
-    const ids = new Set();
+  function resourceMatchesLocation(resource, location) {
+    const area = (resource.area || "").toLowerCase();
+    const place = location.toLowerCase();
 
-    // Core housing navigation for people experiencing homelessness.
+    if (area.includes("california")) return true;
+
+    const areaTerms = area.split(/,| and /).map(function (term) {
+      return term.trim()
+        .replace(/\bcounties\b/g, "")
+        .replace(/\bcounty\b/g, "")
+        .trim();
+    });
+
+    return areaTerms.some(function (term) {
+      return term.length > 0 &&
+        (place.includes(term) || term.includes(place));
+    });
+  }
+
+  function getMatchingResources(answers) {
     if (
-      ["unsheltered", "vehicle", "temporary", "shelter"].includes(data.housingStatus)
+      typeof housingResources === "undefined" ||
+      !Array.isArray(housingResources)
     ) {
-      ids.add("sacramento-211");
-      ids.add("sacramento-coordinated-access");
+      return [];
     }
 
-    // Housing stability and prevention.
-    if (["at-risk", "housed"].includes(data.housingStatus)) {
-      ids.add("sacramento-211");
+    const ids = new Set([
+      "sacramento-211",
+      "sacramento-coordinated-access"
+    ]);
+
+    if (
+      ["unsheltered", "vehicle", "temporary", "shelter"].includes(
+        answers.housingStatus
+      ) ||
+      answers.urgentNeeds.includes("shelter")
+    ) {
+      ids.add("next-move-family-shelter");
       ids.add("shelter-inc-deposit-assistance");
-      ids.add("calworks-housing-support");
     }
 
-    // Family resources.
-    if (data.children === "yes") {
+    if (
+      answers.housingStatus === "at-risk" ||
+      answers.housingStatus === "housed"
+    ) {
+      ids.add("calworks-homeless-assistance");
+      ids.add("calworks-housing-support");
+      ids.add("legal-services-northern-california");
+      ids.add("salvation-army-utility-rental");
+      ids.add("shelter-inc-deposit-assistance");
+    }
+
+    if (answers.children === "yes") {
       ids.add("next-move-family-shelter");
       ids.add("voa-family-transitional-housing");
       ids.add("calworks-homeless-assistance");
       ids.add("calworks-housing-support");
     }
 
-    // Disability-related resources.
-    if (data.disability === "yes") {
+    if (answers.disability === "yes") {
       ids.add("shelter-plus-care");
       ids.add("ril-accessible-housing");
     }
 
-    // Subsidized housing pathways.
-    if (data.income <= 0 || data.incomeType === "none") {
+    if (answers.income === 0 || answers.incomeType === "none") {
+      ids.add("sacramento-general-assistance");
       ids.add("shra-waitlists");
       ids.add("shra-public-housing");
       ids.add("shra-project-based-vouchers");
       ids.add("shra-affordable-rentals");
-      ids.add("sacramento-general-assistance");
-    } else {
+    }
+
+    if (
+      answers.barriers.includes("eviction") ||
+      answers.urgentNeeds.includes("legal")
+    ) {
+      ids.add("legal-services-northern-california");
+      ids.add("unlawful-detainer-advisory-clinic");
+    }
+
+    if (answers.barriers.includes("deposit")) {
+      ids.add("shelter-inc-deposit-assistance");
+      ids.add("calworks-housing-support");
+      ids.add("united-way-housing-navigation");
+    }
+
+    if (
+      answers.barriers.includes("credit") ||
+      answers.barriers.includes("rental-history") ||
+      answers.barriers.includes("income-requirements")
+    ) {
       ids.add("shra-waitlists");
       ids.add("shra-public-housing");
       ids.add("shra-project-based-vouchers");
@@ -232,136 +341,51 @@
       ids.add("cada-affordable-housing");
     }
 
-    // Deposit and move-in barriers.
-    if (data.barriers.includes("deposit")) {
-      ids.add("shelter-inc-deposit-assistance");
-      ids.add("united-way-housing-navigation");
-      ids.add("calworks-housing-support");
-      ids.add("calworks-homeless-assistance");
-    }
-
-    // Eviction and legal barriers.
-    if (
-      data.barriers.includes("eviction") ||
-      data.urgentNeeds.includes("legal")
-    ) {
-      ids.add("legal-services-northern-california");
-      ids.add("unlawful-detainer-advisory-clinic");
-    }
-
-    // Income and rental qualification barriers.
-    if (
-      data.barriers.includes("income-requirements") ||
-      data.barriers.includes("credit") ||
-      data.barriers.includes("rental-history")
-    ) {
-      ids.add("shra-public-housing");
-      ids.add("shra-project-based-vouchers");
-      ids.add("shra-waitlists");
-    }
-
-    // Identification needs.
-    if (
-      data.barriers.includes("identification") ||
-      data.urgentNeeds.includes("documents")
-    ) {
+    if (answers.barriers.includes("identification")) {
       ids.add("sacramento-211");
     }
 
-    // Urgent shelter and safety needs.
-    if (
-      data.urgentNeeds.includes("shelter") ||
-      data.urgentNeeds.includes("safety")
-    ) {
-      ids.add("sacramento-211");
-      ids.add("sacramento-coordinated-access");
-    }
-
-    // Survivor-specific resources are only shown when the person
-    // specifically indicates a safety need. Ask privately about
-    // the type of support before assuming a particular situation.
-    if (data.urgentNeeds.includes("safety")) {
+    if (answers.urgentNeeds.includes("safety")) {
       ids.add("weave-safehouse");
       ids.add("my-sisters-house");
       ids.add("sacramento-family-justice-center");
     }
 
-    // Utility assistance.
-    if (data.urgentNeeds.includes("health")) {
-      ids.add("community-resource-project-heap");
+    if (answers.urgentNeeds.includes("health")) {
+      ids.add("ril-accessible-housing");
     }
 
-    return ids;
-  }
-
-  function createResourceCard(resource) {
-    const card = document.createElement("article");
-    card.className = "assessment-resource-card";
-
-    const heading = document.createElement("h4");
-    heading.textContent = resource.name;
-    card.appendChild(heading);
-
-    const category = document.createElement("p");
-    category.textContent = resource.category + " | " + resource.area;
-    card.appendChild(category);
-
-    const description = document.createElement("p");
-    description.textContent = resource.description;
-    card.appendChild(description);
-
-    const who = document.createElement("p");
-    who.textContent = "Who it may help: " + resource.whoItMayHelp;
-    card.appendChild(who);
-
-    const access = document.createElement("p");
-    access.textContent = "How to access: " + resource.howToAccess;
-    card.appendChild(access);
-
-    const phone = document.createElement("p");
-    phone.textContent = "Phone: " + resource.phone;
-    card.appendChild(phone);
-
-    const status = document.createElement("p");
-    status.textContent = "Program status: " + resource.status;
-    card.appendChild(status);
-
-    const availability = document.createElement("p");
-    availability.textContent = "Important: " + resource.availabilityNote;
-    card.appendChild(availability);
-
-    if (
-      resource.applicationUrl &&
-      resource.applicationUrl.startsWith("https://")
-    ) {
-      const applicationLink = document.createElement("a");
-      applicationLink.href = resource.applicationUrl;
-      applicationLink.target = "_blank";
-      applicationLink.rel = "noopener noreferrer";
-      applicationLink.textContent = "Visit program or application page";
-      card.appendChild(applicationLink);
+    if (answers.urgentNeeds.includes("food")) {
+      ids.add("sacramento-211");
     }
 
-    if (
-      resource.sourceUrl &&
-      resource.sourceUrl.startsWith("https://")
-    ) {
-      const sourceLink = document.createElement("a");
-      sourceLink.href = resource.sourceUrl;
-      sourceLink.target = "_blank";
-      sourceLink.rel = "noopener noreferrer";
-      sourceLink.textContent = "View official information";
-      card.appendChild(sourceLink);
+    if (answers.urgentNeeds.includes("transportation")) {
+      ids.add("sacramento-211");
     }
 
-    return card;
+    if (answers.urgentNeeds.includes("documents")) {
+      ids.add("sacramento-211");
+    }
+
+    if (answers.urgentNeeds.includes("storage")) {
+      ids.add("sacramento-211");
+    }
+
+    if (answers.urgentNeeds.includes("childcare")) {
+      ids.add("voa-family-transitional-housing");
+    }
+
+    return housingResources.filter(function (resource) {
+      return ids.has(resource.id) &&
+        resourceMatchesLocation(resource, answers.location);
+    });
   }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     results.innerHTML = "";
 
-    const data = {
+    const answers = {
       housingStatus: form.querySelector("#housingStatus").value,
       location: form.querySelector("#location").value.trim(),
       householdSize: Number(form.querySelector("#householdSize").value),
@@ -378,194 +402,297 @@
     const barrierSolutions = [];
     const nextSteps = [];
 
-    // IMMEDIATE PRIORITIES
+    // 1. IMMEDIATE PRIORITIES
 
     if (
-      ["unsheltered", "vehicle", "temporary", "shelter"].includes(data.housingStatus)
+      ["unsheltered", "vehicle", "temporary", "shelter"].includes(
+        answers.housingStatus
+      )
     ) {
       immediate.push(
-        "Contact your local homelessness access system and request an assessment for shelter, housing problem-solving and available housing interventions."
+        "Contact your local homelessness access system and ask about assessment, emergency shelter, housing problem-solving and available referrals."
       );
     }
 
-    if (data.housingStatus === "unsheltered") {
-      immediate.push("Prioritize immediate safety and ask about emergency shelter and outreach services.");
+    if (answers.housingStatus === "unsheltered") {
+      immediate.push(
+        "Prioritize immediate safety and access to a safe place to stay."
+      );
     }
 
-    if (data.housingStatus === "vehicle") {
-      immediate.push("Ask about safe parking programs, vehicle-based shelter programs and alternatives to sleeping in a vehicle.");
+    if (answers.housingStatus === "vehicle") {
+      immediate.push(
+        "Ask about safe parking programs, vehicle-based shelter options and alternatives to sleeping in a vehicle."
+      );
     }
 
-    if (data.housingStatus === "temporary") {
-      immediate.push("Determine how long your temporary living arrangement is available and seek housing assistance before it ends.");
+    if (answers.housingStatus === "temporary") {
+      immediate.push(
+        "Determine how long your current temporary arrangement is available and seek housing assistance before it ends."
+      );
     }
 
-    if (data.housingStatus === "shelter") {
-      immediate.push("Ask shelter staff about housing case management, referrals and a plan for moving into permanent housing.");
+    if (answers.housingStatus === "shelter") {
+      immediate.push(
+        "Ask shelter staff about housing case management, Coordinated Access and housing exit planning."
+      );
     }
 
-    if (data.housingStatus === "at-risk") {
-      immediate.push("Seek rental assistance, eviction prevention, landlord mediation and legal support before losing housing.");
+    if (answers.housingStatus === "at-risk") {
+      immediate.push(
+        "Seek homelessness prevention, rental assistance, landlord mediation and tenant legal support before losing housing."
+      );
     }
 
-    if (data.housingStatus === "housed") {
-      immediate.push("Identify the specific housing stability problem and seek prevention assistance before it worsens.");
+    if (answers.housingStatus === "housed") {
+      immediate.push(
+        "Identify the issue threatening your housing and seek prevention assistance before it becomes an emergency."
+      );
     }
 
-    const urgentMessages = {
-      shelter: "You indicated that you need somewhere safe to stay. Prioritize emergency shelter and immediate housing assistance.",
-      safety: "Prioritize your personal safety. If you are in immediate danger, contact emergency services or move to a safer location if possible.",
-      food: "Seek emergency food assistance through local food banks and community meal programs.",
-      transportation: "Ask providers about transportation assistance for housing appointments and applications.",
-      childcare: "Ask about childcare assistance and programs that accommodate households with children.",
-      documents: "Identify missing documents and ask providers what alternative documentation they accept.",
-      storage: "Ask about emergency storage assistance and help protecting belongings during homelessness.",
-      legal: "Seek free legal aid or tenant advocacy for housing-related legal issues.",
-      health: "Connect with accessible healthcare or community health services as needed."
-    };
+    if (answers.urgentNeeds.includes("shelter")) {
+      immediate.push(
+        "You identified an immediate shelter need. Prioritize contacting local emergency housing providers."
+      );
+    }
 
-    data.urgentNeeds.forEach(function (need) {
-      if (urgentMessages[need]) immediate.push(urgentMessages[need]);
-    });
+    if (answers.urgentNeeds.includes("safety")) {
+      immediate.push(
+        "Prioritize personal safety. If you are in immediate danger, contact emergency services or move to a safer place if possible."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("food")) {
+      immediate.push(
+        "Seek food assistance through local food banks, meal programs and public benefits resources."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("health")) {
+      immediate.push(
+        "Connect with appropriate healthcare or behavioral health services."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("transportation")) {
+      immediate.push(
+        "Ask providers about transportation help for appointments, applications and housing-related travel."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("childcare")) {
+      immediate.push(
+        "Ask about subsidized childcare and services that accommodate families attending housing appointments."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("documents")) {
+      immediate.push(
+        "Identify missing documents and ask agencies what alternative documentation they accept."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("storage")) {
+      immediate.push(
+        "Ask about emergency storage assistance and moving support."
+      );
+    }
+
+    if (answers.urgentNeeds.includes("legal")) {
+      immediate.push(
+        "Seek free legal aid or tenant advocacy for your housing-related legal issue."
+      );
+    }
 
     if (immediate.length === 0) {
-      immediate.push("Identify the most time-sensitive issue affecting your ability to obtain or maintain housing.");
+      immediate.push(
+        "Identify the most time-sensitive issue affecting your ability to obtain or maintain housing."
+      );
     }
 
-    // HOUSING PATHWAYS
+    // 2. HOUSING PATHWAYS
 
-    housing.push("Explore subsidized housing, public housing, income-restricted rentals and Housing Choice Voucher opportunities. Waiting lists and availability vary.");
+    housing.push(
+      "Explore subsidized housing, public housing, project-based vouchers and income-restricted rentals. Waiting lists and eligibility vary."
+    );
 
-    if (data.children === "yes") {
-      housing.push("Explore family-focused housing resources, family shelter, family rapid rehousing and transitional housing.");
+    housing.push(
+      "Ask housing providers about application assistance, housing navigation and referrals to additional programs."
+    );
+
+    if (answers.children === "yes") {
+      housing.push(
+        "Explore family shelters, family transitional housing and rapid rehousing options for households with children."
+      );
     }
 
-    if (data.disability === "yes") {
-      housing.push("Explore accessible housing, supportive housing, disability-related accommodations and programs serving people with disabilities.");
+    if (answers.disability === "yes") {
+      housing.push(
+        "Explore accessible housing, supportive housing, disability-related accommodations and independent living support."
+      );
     }
 
-    if (data.income <= 0 || data.incomeType === "none") {
-      housing.push("Ask subsidized housing providers whether they accept zero-income households and what documentation they require.");
+    if (answers.income === 0 || answers.incomeType === "none") {
+      housing.push(
+        "Ask subsidized housing providers whether they accept zero-income households and what income documentation they require."
+      );
     } else {
-      housing.push("Compare your household income with the published income limits for each housing program or property.");
+      housing.push(
+        "Compare your household income with each program's published income limits and rent requirements."
+      );
     }
 
-    if (["at-risk", "housed"].includes(data.housingStatus)) {
-      housing.push("Investigate homelessness prevention, rental assistance, utility assistance and eviction prevention.");
+    if (
+      answers.housingStatus === "at-risk" ||
+      answers.housingStatus === "housed"
+    ) {
+      housing.push(
+        "Investigate rental assistance, utility assistance and homelessness prevention programs."
+      );
     }
 
-    // BARRIERS AND SOLUTIONS
+    // 3. BARRIERS AND SOLUTIONS
 
-    const barrierMessages = {
-      credit: "Ask about alternative screening criteria, rental references, guarantors or individualized consideration.",
-      eviction: "Seek tenant legal aid and ask whether the eviction record can be corrected, sealed or explained with supporting documentation where legally available.",
-      criminal: "Ask about individualized screening, appeal procedures, rehabilitation documentation and programs with less restrictive screening.",
-      "rental-history": "Prepare alternative references, proof of payments and letters documenting your housing history.",
-      "income-requirements": "Prioritize subsidized housing and programs with income limits rather than market-rate properties requiring high income multiples.",
-      deposit: "Ask about deposit assistance, move-in grants, nonprofit assistance and programs that help with moving costs.",
-      identification: "Contact document assistance providers about replacing identification and other required paperwork."
-    };
-
-    data.barriers.forEach(function (barrier) {
-      if (barrierMessages[barrier]) barrierSolutions.push(barrierMessages[barrier]);
-    });
-
-    if (barrierSolutions.length === 0) {
-      barrierSolutions.push("Prepare a housing application packet with identification, income documentation, references and household information.");
+    if (answers.barriers.includes("credit")) {
+      barrierSolutions.push(
+        "Ask about alternative screening criteria, rental references and individualized consideration."
+      );
     }
 
-    // NEXT STEPS
+    if (answers.barriers.includes("eviction")) {
+      barrierSolutions.push(
+        "Seek tenant legal aid and ask whether your eviction record can be corrected or challenged where legally appropriate."
+      );
+    }
 
-    nextSteps.push("Contact the relevant housing access or navigation provider in your area.");
-    nextSteps.push("Ask to be screened for every potentially relevant housing and assistance pathway.");
-    nextSteps.push("Gather available documents and identify missing paperwork.");
-    nextSteps.push("Ask providers about eligibility, application requirements, waitlists, funding and alternative options.");
-    nextSteps.push("Keep a record of contacts, referrals, applications and follow-up dates.");
+    if (answers.barriers.includes("criminal")) {
+      barrierSolutions.push(
+        "Ask about individualized screening, appeal procedures and programs with less restrictive screening policies."
+      );
+    }
 
-    // BUILD THE ACTION PLAN
+    if (answers.barriers.includes("rental-history")) {
+      barrierSolutions.push(
+        "Prepare alternative references, proof of prior payments and letters documenting housing stability."
+      );
+    }
+
+    if (answers.barriers.includes("income-requirements")) {
+      barrierSolutions.push(
+        "Prioritize income-restricted housing and subsidy programs instead of relying only on market-rate rentals."
+      );
+    }
+
+    if (answers.barriers.includes("deposit")) {
+      barrierSolutions.push(
+        "Ask about security deposit assistance, move-in grants, nonprofit support and flexible payment arrangements."
+      );
+    }
+
+    if (answers.barriers.includes("identification")) {
+      barrierSolutions.push(
+        "Contact document assistance providers about replacing identification and obtaining required records."
+      );
+    }
+
+    if (
+      answers.barriers.length === 0 ||
+      answers.barriers.includes("none")
+    ) {
+      barrierSolutions.push(
+        "Prepare an application packet with identification, income information, references and household details."
+      );
+    }
+
+    // 4. NEXT STEPS
+
+    nextSteps.push(
+      "Step 1: Contact the housing access system or housing navigation provider serving your area."
+    );
+
+    nextSteps.push(
+      "Step 2: Ask to be screened for every relevant pathway, including prevention, emergency assistance, rapid rehousing, supportive housing and subsidized housing."
+    );
+
+    nextSteps.push(
+      "Step 3: Gather available documents and identify anything missing."
+    );
+
+    nextSteps.push(
+      "Step 4: Address the barriers identified in your assessment and ask about accommodations or alternative documentation."
+    );
+
+    nextSteps.push(
+      "Step 5: Track contacts, applications, referrals, waitlists, follow-up dates and decisions."
+    );
+
+    // 5. MATCH REAL DIRECTORY RESOURCES
+
+    const matchedResources = getMatchingResources(answers);
+
+    // DISPLAY THE ACTION PLAN
 
     const title = document.createElement("h2");
     title.textContent = "Your Housing Action Plan";
     results.appendChild(title);
 
     const intro = document.createElement("p");
-    intro.textContent = "Your answers have been used to organize recommended actions and identify potentially relevant resources.";
+    intro.textContent =
+      "Your answers have been used to organize recommended actions and identify potentially relevant resources.";
     results.appendChild(intro);
 
-    const locationInfo = document.createElement("p");
-    locationInfo.textContent =
-      "Search location: " + data.location +
-      " | Household size: " + data.householdSize +
-      " | Monthly income: $" + data.income.toLocaleString("en-US");
-    results.appendChild(locationInfo);
+    const householdInfo = document.createElement("p");
+    householdInfo.textContent =
+      "Location: " + answers.location +
+      " | Household size: " + answers.householdSize +
+      " | Monthly income: $" +
+      answers.income.toLocaleString("en-US");
+    results.appendChild(householdInfo);
 
-    results.appendChild(createSection(
-      "1. Immediate Priorities",
-      immediate,
-      "Address these needs first."
-    ));
+    results.appendChild(
+      createSection(
+        "1. Immediate Priorities",
+        immediate,
+        "Address these needs first based on your current circumstances."
+      )
+    );
 
-    results.appendChild(createSection(
-      "2. Housing Pathways to Explore",
-      housing,
-      "These are potential options to investigate. Requirements and availability vary."
-    ));
+    results.appendChild(
+      createSection(
+        "2. Housing Pathways to Explore",
+        housing,
+        "Potential options to investigate. Eligibility and availability vary."
+      )
+    );
 
-    results.appendChild(createSection(
-      "3. Barriers & Possible Solutions",
-      barrierSolutions,
-      "These suggestions may help you navigate common housing application barriers."
-    ));
+    results.appendChild(
+      createSection(
+        "3. Barriers & Possible Solutions",
+        barrierSolutions,
+        "Practical suggestions for addressing common housing application obstacles."
+      )
+    );
 
-    results.appendChild(createSection(
-      "4. Your Next Steps",
-      nextSteps,
-      "Use these steps to organize your housing search."
-    ));
+    results.appendChild(
+      createSection(
+        "4. Your Next Steps",
+        nextSteps,
+        "Use these steps to organize your housing search and track your progress."
+      )
+    );
 
-    // MATCH EXISTING RESOURCE DIRECTORY
-
-    const resourceHeading = document.createElement("h3");
-    resourceHeading.textContent = "Resources That May Match Your Needs";
-    results.appendChild(resourceHeading);
-
-    const resourceIntro = document.createElement("p");
-    resourceIntro.textContent =
-      "These resources come from HOMEWARD AI's directory and were selected using your answers and the service areas currently listed.";
-    results.appendChild(resourceIntro);
-
-    const resourceList =
-      typeof housingResources !== "undefined" && Array.isArray(housingResources)
-        ? housingResources
-        : [];
-
-    const relevantIds = getRelevantResourceIds(data);
-
-    const matchedResources = resourceList.filter(function (resource) {
-      return (
-        relevantIds.has(resource.id) &&
-        locationMatches(resource.area || "", data.location)
-      );
-    });
-
-    if (matchedResources.length > 0) {
-      matchedResources.forEach(function (resource) {
-        results.appendChild(createResourceCard(resource));
-      });
-    } else {
-      const noResults = document.createElement("p");
-      noResults.textContent =
-        "No matching resources in the current directory were found for this location and set of answers. This does not mean help is unavailable. Contact a local 211 service or housing access agency to identify resources in your area.";
-      results.appendChild(noResults);
-    }
+    results.appendChild(addResourceCards(matchedResources));
 
     const disclaimer = document.createElement("p");
     disclaimer.className = "assessment-disclaimer";
     disclaimer.textContent =
-      "Important: Resource matches are suggestions, not confirmed eligibility or placement. Program requirements, funding, service areas and availability can change. Contact each provider to verify current information. Resource listings may not include every available service.";
+      "Important: Resource matches are based on directory information and your answers. A match does not confirm eligibility, open applications, funding, waitlist status or placement. Contact each provider to verify current requirements and availability. Resource information should be independently rechecked before relying on it.";
     results.appendChild(disclaimer);
 
     results.style.display = "block";
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
+    results.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
 })();

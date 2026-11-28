@@ -11,13 +11,14 @@ const housingResources = [
     area: "Sacramento County",
     description: "Free information and referrals for emergency shelter, housing assistance, rental support, and community services.",
     whoItMayHelp: "Individuals and families experiencing homelessness or housing instability.",
-    howToAccess: "Call 211, 1-844-546-1464, or 1-916-498-1000 for current resource information and referrals.",
+    howToAccess: "Call 211, 1-844-546-1464, or (916) 498-1000 for current resource information and referrals.",
     phone: "211; 1-844-546-1464; (916) 498-1000",
-    status: "Referral and information service",
-    availabilityNote: "Ask about current shelter availability, Coordinated Access, and alternative housing pathways. A referral or assessment does not guarantee placement.",
+    status: "Operating referral and information service",
+    availabilityNote: "Available 24 hours a day. Ask about current shelter availability, Coordinated Access, and alternative housing pathways. A referral or assessment does not guarantee placement.",
     applicationUrl: "https://www.211sacramento.org/211/housing-resources/",
     sourceUrl: "https://schs.saccounty.gov/us/en/how-to-get-help.html",
     sourceName: "Sacramento County",
+    verificationStatus: "official-source-reviewed; live availability not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -30,10 +31,11 @@ const housingResources = [
     howToAccess: "Call 211 and ask about Coordinated Access, homelessness assessment, housing problem-solving, and current referral procedures.",
     phone: "211; 1-844-546-1464; (916) 498-1000",
     status: "Access and assessment procedures vary",
-    availabilityNote: "Assessment or referral does not guarantee shelter or housing. Access procedures, prioritization, and available interventions may change. Ask about alternative pathways if a housing referral is not immediately available.",
+    availabilityNote: "Assessment or referral does not guarantee shelter or housing. Ask whether an existing assessment needs to be renewed. Sacramento's published guidance describes a 90-day assessment renewal period. Prioritization and available interventions may change.",
     applicationUrl: "https://www.211sacramento.org/211/housing-resources/",
     sourceUrl: "https://schs.saccounty.gov/us/en/how-to-get-help.html",
     sourceName: "Sacramento County",
+    verificationStatus: "official-source-reviewed; confirm current access procedures",
     lastVerified: "2026-11-28"
   },
   {
@@ -46,10 +48,11 @@ const housingResources = [
     howToAccess: "Review the City's shelter inventory and call 211 for assessment and access instructions.",
     phone: "211; 1-844-546-1464",
     status: "Inventory information; shelter access varies by program",
-    availabilityNote: "The inventory does not mean every program is accepting direct applications. Some locations are confidential or require referral. Confirm current access through 211.",
+    availabilityNote: "The inventory does not mean every program is accepting direct applications. Some locations are confidential or require referral. Confirm current access and availability through 211.",
     applicationUrl: "https://www.cityofsacramento.gov/city-manager/Homeless-Coordination/sheltering",
     sourceUrl: "https://www.cityofsacramento.gov/city-manager/Homeless-Coordination/sheltering",
     sourceName: "City of Sacramento",
+    verificationStatus: "official-source-reviewed; live availability not verified",
     lastVerified: "2026-11-28"
   },
 
@@ -65,10 +68,11 @@ const housingResources = [
     howToAccess: "Review available waiting lists and application instructions through Sacwaitlist.",
     phone: "(916) 440-1390",
     status: "Waitlist status varies",
-    availabilityNote: "Waiting lists open and close based on availability. Applying is free. Use the official portal and beware of anyone charging an application fee.",
+    availabilityNote: "Waiting lists open and close based on availability. Applying is free. Use the official portal and beware of anyone charging an application fee. Keep your contact information current.",
     applicationUrl: "https://www.sacwaitlist.com/",
     sourceUrl: "https://www.shra.org/",
     sourceName: "Sacramento Housing and Redevelopment Agency",
+    verificationStatus: "official-source-reviewed; individual waitlist status must be checked",
     lastVerified: "2026-11-28"
   },
   {
@@ -81,10 +85,11 @@ const housingResources = [
     howToAccess: "Apply through the official Sacwaitlist portal. Review available property and bedroom-size waiting lists. Contact SHRA for paper applications or reasonable accommodations.",
     phone: "(916) 440-1390; TTY 711",
     status: "Applications and waiting lists vary",
-    availabilityNote: "There is no fee to apply. Keep contact information and household details updated. Contact SHRA about reasonable accommodations or assistance with an application.",
+    availabilityNote: "There is no fee to apply. Keep contact information and household details updated. Contact SHRA about reasonable accommodations or assistance with an application. Confirm current property-specific requirements.",
     applicationUrl: "https://www.sacwaitlist.com/",
     sourceUrl: "https://www.shra.org/shra-housing-programs/public-housing-program-frequently-asked-questions-faq/",
     sourceName: "Sacramento Housing and Redevelopment Agency",
+    verificationStatus: "official-source-reviewed; individual waitlist status must be checked",
     lastVerified: "2026-11-28"
   },
   {
@@ -101,6 +106,7 @@ const housingResources = [
     applicationUrl: "https://www.sacwaitlist.com/",
     sourceUrl: "https://www.shra.org/housing-choice-voucher-program/",
     sourceName: "Sacramento Housing and Redevelopment Agency",
+    verificationStatus: "official-source-reviewed; property intake must be confirmed",
     lastVerified: "2026-11-28"
   },
   {
@@ -113,10 +119,11 @@ const housingResources = [
     howToAccess: "Contact a participating service provider and ask about Shelter Plus Care referrals and waiting lists.",
     phone: "Turning Point: (916) 283-8280; TLCS: (916) 441-0123; WellSpace Health: (916) 737-5555; Cares Community Health: (916) 443-3299; Wind Youth Services: (916) 561-4900; Next Move: (916) 454-2120; Sacramento Self Help Housing: (916) 341-0593",
     status: "Provider referral and waiting lists",
-    availabilityNote: "Applications are handled through participating service providers. Openings and waiting times vary. Contact providers directly to confirm current intake procedures.",
+    availabilityNote: "Applications are handled through participating service providers. Openings and waiting times vary. Contact providers directly to confirm current intake procedures and whether they participate in the program.",
     applicationUrl: "https://www.shra.org/targeted-population-housing-programs/",
     sourceUrl: "https://www.shra.org/targeted-population-housing-programs/",
     sourceName: "Sacramento Housing and Redevelopment Agency",
+    verificationStatus: "official-provider-list-reviewed; current provider intake not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -126,13 +133,14 @@ const housingResources = [
     area: "Sacramento",
     description: "Affordable apartments, property-specific rental assistance, and room rentals. Some opportunities have income limits and waiting lists; other available apartments may not require income qualification.",
     whoItMayHelp: "Households seeking affordable rental housing who meet applicable property and program requirements.",
-    howToAccess: "Review CADA's affordable waitlists and available apartment listings. Follow the property's specific application instructions.",
-    phone: "Contact CADA through its official website",
+    howToAccess: "Review CADA's current apartment listings and rental assistance information. Follow the application instructions for the specific property or program. CADA's published instructions direct applicants to submit apartment applications through its office.",
+    phone: "(916) 322-2114",
     status: "Property-specific availability and waitlists",
-    availabilityNote: "Waitlists, rents, income limits, and eligibility differ by property. CADA states that applications must be submitted directly through its official process. Avoid rental listings from unofficial sources.",
-    applicationUrl: "https://cada.org/rentals/rent-assistance-program/",
+    availabilityNote: "Waitlists, rents, income limits, and eligibility differ by property. Confirm the current application procedure before visiting or submitting documents. Do not assume every listing uses the same application process.",
+    applicationUrl: "https://cada.org/apartments/",
     sourceUrl: "https://cada.org/apartments/",
     sourceName: "Capitol Area Development Authority",
+    verificationStatus: "official-source-reviewed; property availability must be confirmed",
     lastVerified: "2026-11-28"
   },
   {
@@ -142,29 +150,31 @@ const housingResources = [
     area: "Sacramento County",
     description: "Affordable rental property and subsidized housing information through the Sacramento Housing and Redevelopment Agency.",
     whoItMayHelp: "Eligible individuals and families seeking affordable rental housing.",
-    howToAccess: "Review official rental listings and the housing application portal.",
+    howToAccess: "Review official rental listings and the housing application portal. Confirm whether a property uses Sacwaitlist or a separate application process.",
     phone: "(916) 440-1390",
     status: "Property and waitlist availability varies",
-    availabilityNote: "A property listing does not guarantee an open application or available unit. Confirm income limits, bedroom requirements, and application procedures.",
+    availabilityNote: "A property listing does not guarantee an open application or available unit. Confirm income limits, bedroom requirements, and application procedures with the property or SHRA.",
     applicationUrl: "https://www.sacwaitlist.com/",
     sourceUrl: "https://www.shra.org/",
     sourceName: "Sacramento Housing and Redevelopment Agency",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-source-reviewed; individual property details require confirmation",
+    lastVerified: "2026-11-28"
   },
   {
     id: "mutual-housing-san-juan-one",
     name: "Mutual Housing at San Juan One",
     category: "Affordable Rental Housing",
     area: "Sacramento County",
-    description: "Affordable rental housing community managed by Mutual Housing California. The property website has listed an open waiting list.",
+    description: "Affordable rental housing community managed by Mutual Housing California. Its official property page has listed an open waiting list.",
     whoItMayHelp: "Households seeking income-restricted rental housing who meet the property's eligibility requirements.",
-    howToAccess: "Review the property page and follow the current online application instructions.",
-    phone: "Contact Mutual Housing through its official website",
-    status: "Waiting list listed as open; confirm before applying",
-    availabilityNote: "Waitlist status can change. Confirm current bedroom availability, income limits, application requirements, and pet policies directly with the property.",
+    howToAccess: "Review the property page and follow its current application instructions. Contact the property to confirm the waiting list is still open before applying.",
+    phone: "(916) 405-3233",
+    status: "Waiting list listed as open on the official property page; reconfirm before applying",
+    availabilityNote: "Waitlist status can change. Confirm current bedroom availability, income limits, application requirements, and screening criteria directly with the property. The property page states that pets are not allowed. Existing lottery applicants may be contacted before later applicants.",
     applicationUrl: "https://www.mutualhousing.com/apartments/ca/sacramento/san-juan-one-mutual-housing-community/default",
     sourceUrl: "https://www.mutualhousing.com/apartments/ca/sacramento/san-juan-one-mutual-housing-community/default",
     sourceName: "Mutual Housing California",
+    verificationStatus: "official-property-page-reviewed; reconfirm current waitlist status",
     lastVerified: "2026-11-28"
   },
 
@@ -177,14 +187,15 @@ const housingResources = [
     area: "California",
     description: "May help eligible CalWORKs families pay for temporary shelter or costs associated with securing or keeping permanent housing.",
     whoItMayHelp: "Eligible CalWORKs recipients or apparently eligible applicants experiencing homelessness or at risk of homelessness.",
-    howToAccess: "Contact Sacramento County Department of Human Assistance and request CalWORKs Homeless Assistance.",
+    howToAccess: "Contact Sacramento County Department of Human Assistance and request CalWORKs Homeless Assistance. Ask about temporary shelter assistance and permanent housing-related assistance.",
     phone: "1-800-560-0976",
     status: "County-administered application program",
-    availabilityNote: "Eligibility and assistance depend on program rules and county determination. Ask about temporary shelter assistance and permanent housing-related assistance.",
+    availabilityNote: "Eligibility and assistance depend on program rules and county determination. Ask the county which forms and supporting documents are required for your situation.",
     applicationUrl: "https://ha.saccounty.gov/us/en/benefits.html",
     sourceUrl: "https://www.cdss.ca.gov/inforesources/cdss-programs/housing-programs/calworks-homeless-assistance",
     sourceName: "California Department of Social Services",
-    lastVerified: "2026-11-24"
+    verificationStatus: "state-program and county-contact information reviewed",
+    lastVerified: "2026-11-28"
   },
   {
     id: "calworks-housing-support",
@@ -196,11 +207,12 @@ const housingResources = [
     howToAccess: "Contact Sacramento County Department of Human Assistance and ask specifically about the Housing Support Program.",
     phone: "1-800-560-0976",
     status: "County-administered program",
-    availabilityNote: "Services and funding depend on county administration and eligibility. Ask whether funding and intake are currently available.",
+    availabilityNote: "Services and funding depend on county administration and eligibility. Ask whether funding and intake are currently available. A program's existence does not guarantee that local funding is open.",
     applicationUrl: "https://ha.saccounty.gov/us/en/benefits.html",
     sourceUrl: "https://www.cdss.ca.gov/inforesources/cdss-programs/housing-programs/calworks-housing-support-program",
     sourceName: "California Department of Social Services",
-    lastVerified: "2026-11-24"
+    verificationStatus: "state-program and county-contact information reviewed; local funding not verified",
+    lastVerified: "2026-11-28"
   },
   {
     id: "shelter-inc-deposit-assistance",
@@ -212,26 +224,28 @@ const housingResources = [
     howToAccess: "Sacramento County residents should contact 211 and ask about current SHELTER, Inc. services and referral pathways.",
     phone: "211 for Sacramento County referrals",
     status: "Referral and eligibility screening",
-    availabilityNote: "Assistance depends on eligibility, service area, and available funding. Do not assume direct applications are currently open.",
+    availabilityNote: "Assistance depends on eligibility, service area, and available funding. Do not assume direct applications are currently open. Confirm that the specific service is available in your area.",
     applicationUrl: "https://shelterinc.org/get-help/rental-deposit-assistance/",
     sourceUrl: "https://shelterinc.org/get-help/rental-deposit-assistance/",
     sourceName: "SHELTER, Inc.",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-program information reviewed; current funding and intake not verified",
+    lastVerified: "2026-11-28"
   },
   {
     id: "united-way-housing-navigation",
     name: "United Way Housing Navigation Program",
     category: "Rental and Housing Financial Assistance",
     area: "Sacramento County",
-    description: "Housing navigation and sustainability services through CalAIM that may assist eligible people experiencing housing instability, including help with housing-related needs.",
-    whoItMayHelp: "Eligible Medi-Cal members experiencing housing instability or homelessness.",
-    howToAccess: "Contact United Way Sacramento and ask about CalAIM housing services, housing navigation, and eligibility screening.",
-    phone: "(916) 368-3001",
-    status: "Eligibility screening and service inquiry",
-    availabilityNote: "Services depend on Medi-Cal eligibility, program criteria, provider participation, and available resources. Not every caller will qualify. Confirm the current intake number before relying on it.",
+    description: "United Way California Capital Region provides community programs and may connect eligible residents with housing-related services and referrals. CalAIM housing services require specific Medi-Cal and provider eligibility.",
+    whoItMayHelp: "People seeking housing navigation or referrals who may qualify for available community or Medi-Cal-related services.",
+    howToAccess: "Contact United Way California Capital Region through its official website and ask whether it currently provides or refers people to CalAIM housing navigation services.",
+    phone: "No direct housing-navigation intake number confirmed",
+    status: "Direct service and referral pathway require confirmation",
+    availabilityNote: "Do not assume United Way directly administers every CalAIM housing service. Ask which organization currently handles intake, what Medi-Cal plan or eligibility requirements apply, and whether referrals are being accepted.",
     applicationUrl: "https://www.unitedwaysacramento.org/",
     sourceUrl: "https://www.unitedwaysacramento.org/",
     sourceName: "United Way California Capital Region",
+    verificationStatus: "organization website reviewed; specific program and intake route not confirmed",
     lastVerified: "2026-11-28"
   },
   {
@@ -241,14 +255,15 @@ const housingResources = [
     area: "Sacramento County",
     description: "County cash assistance for eligible indigent adults who are at least 18 years old and have no means of support.",
     whoItMayHelp: "Adults who meet Sacramento County General Assistance eligibility requirements.",
-    howToAccess: "Apply through BenefitsCal or contact Sacramento County Department of Human Assistance.",
+    howToAccess: "Review Sacramento County's General Assistance information and application instructions. Contact the Department of Human Assistance for help with the current application process.",
     phone: "1-800-560-0976",
-    status: "Applications available; county eligibility determination required",
-    availabilityNote: "General Assistance is cash aid, not a housing placement. Eligibility and benefit amounts depend on county rules.",
+    status: "Applications and county eligibility determination required",
+    availabilityNote: "General Assistance is cash aid, not a housing placement. Eligibility and benefit amounts depend on county rules. Confirm current application options and required documents with the county.",
     applicationUrl: "https://ha.saccounty.gov/us/en/benefits/general_assistance.html",
     sourceUrl: "https://ha.saccounty.gov/us/en/benefits/general_assistance.html",
     sourceName: "Sacramento County Department of Human Assistance",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-program and county-contact information reviewed",
+    lastVerified: "2026-11-28"
   },
 
   // FAMILY AND ADULT EMERGENCY SHELTER
@@ -263,10 +278,11 @@ const housingResources = [
     howToAccess: "Call 211 and follow the shelter assessment instructions. Next Move identifies 211 as the access route for its emergency family shelter.",
     phone: "211; 1-844-546-1464; Next Move general information: (916) 454-2120",
     status: "211 assessment and program eligibility required",
-    availabilityNote: "Published requirements include Sacramento County residency, willingness to participate in a sober living environment, and willingness to work toward housing stability. Additional background requirements apply. Placement depends on capacity.",
+    availabilityNote: "Published requirements include Sacramento County residency, willingness to participate in a sober living environment, and willingness to work toward housing stability. Additional screening requirements apply. Placement depends on capacity. Confirm current requirements before relying on this listing.",
     applicationUrl: "https://www.nextmovesacramento.org/emergency_family_shelter/",
     sourceUrl: "https://www.nextmovesacramento.org/emergency_family_shelter/",
     sourceName: "Next Move Homeless Services",
+    verificationStatus: "official-program information reviewed; current shelter capacity not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -275,7 +291,7 @@ const housingResources = [
     category: "Adult Emergency Shelter",
     area: "Sacramento",
     description: "Men's and women's emergency shelter operated by The Salvation Army in Sacramento.",
-    whoItMayHelp: "Adults seeking emergency shelter. Confirm current admission requirements and availability directly with the shelter.",
+    whoItMayHelp: "Adults seeking emergency shelter. Confirm current admission requirements and availability before traveling.",
     howToAccess: "Call the Center of Hope to ask about current shelter intake, eligibility, and available beds.",
     phone: "(916) 442-0331",
     status: "Contact shelter to confirm current intake and availability",
@@ -283,6 +299,7 @@ const housingResources = [
     applicationUrl: "https://www.salvationarmyusa.org/ca/sacramento/north-b-street/",
     sourceUrl: "https://www.salvationarmyusa.org/ca/sacramento/",
     sourceName: "The Salvation Army",
+    verificationStatus: "official-shelter contact information reviewed; live bed availability not verified",
     lastVerified: "2026-11-28"
   },
 
@@ -294,15 +311,16 @@ const housingResources = [
     category: "Family Transitional Housing",
     area: "Mather and Sacramento County",
     description: "Transitional housing program information for qualifying families experiencing homelessness.",
-    whoItMayHelp: "Families with children who may meet the program's specific eligibility requirements.",
+    whoItMayHelp: "Families with children who meet the program's specific eligibility requirements, including applicable CalWORKs and treatment-related criteria.",
     howToAccess: "Contact Volunteers of America to confirm whether the program is operating, accepting applications, or offering another referral pathway.",
     phone: "(916) 287-8512",
     status: "Program status and application availability require direct confirmation",
-    availabilityNote: "This program has had specific eligibility requirements, including CalWORKs and treatment-related criteria. Do not treat this listing as confirmation that applications are currently open.",
+    availabilityNote: "The published program criteria include active CalWORKs and completion of a Sacramento County drug treatment program within the previous 12 months or current enrollment in treatment. Confirm all current eligibility requirements and intake availability directly with VOA.",
     applicationUrl: "https://www.voa-ncnn.org/services/transitional-housing-for-families/",
     sourceUrl: "https://www.voa-ncnn.org/services/transitional-housing-for-families/",
     sourceName: "Volunteers of America Northern California and Northern Nevada",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-program page reviewed; current intake and operation require confirmation",
+    lastVerified: "2026-11-28"
   },
 
   // DISABILITY AND HOUSING ADVOCACY
@@ -317,11 +335,12 @@ const housingResources = [
     howToAccess: "Contact Resources for Independent Living and ask about current housing and independent living services.",
     phone: "(916) 446-3074",
     status: "Information, advocacy, and service inquiries",
-    availabilityNote: "RIL does not guarantee housing placement. Ask which services are currently available.",
+    availabilityNote: "RIL does not guarantee housing placement. Ask which services are currently available and whether an appointment or referral is required.",
     applicationUrl: "https://www.ril-sacramento.org/",
     sourceUrl: "https://www.ril-sacramento.org/",
     sourceName: "Resources for Independent Living",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-organization contact information reviewed",
+    lastVerified: "2026-11-28"
   },
   {
     id: "housing-disability-advocacy-program",
@@ -330,13 +349,14 @@ const housingResources = [
     area: "California; local county administration",
     description: "State-funded program designed to help eligible people experiencing or at risk of homelessness who may qualify for disability benefits. Services can include benefits advocacy, housing navigation, case management, and housing-related financial assistance.",
     whoItMayHelp: "People experiencing homelessness who are likely eligible for disability benefits and meet local program requirements.",
-    howToAccess: "Contact Sacramento County to ask whether local HDAP services are available and how to be referred. The state program is administered locally.",
-    phone: "Sacramento County Department of Human Assistance: 1-800-560-0976; CDSS HDAP information: (916) 651-5155",
+    howToAccess: "Contact Sacramento County Department of Human Assistance and ask whether local HDAP services are available and how to be referred. The state CDSS number is for program information, not a confirmed Sacramento County application line.",
+    phone: "Sacramento County Department of Human Assistance: 1-800-560-0976; CDSS program information: (916) 651-5155",
     status: "County-administered program; local intake must be confirmed",
-    availabilityNote: "Eligibility and services vary by county. Statewide program information does not mean every county has an open intake or available funding.",
+    availabilityNote: "Eligibility and services vary by county. Statewide program information does not mean every county has an open intake or available funding. Ask the county specifically about HDAP.",
     applicationUrl: "https://cdss.ca.gov/inforesources/cdss-programs/housing-programs/housing-and-disability-advocacy-program",
     sourceUrl: "https://cdss.ca.gov/inforesources/cdss-programs/housing-programs/housing-and-disability-advocacy-program",
     sourceName: "California Department of Social Services",
+    verificationStatus: "state-program information reviewed; Sacramento County intake not confirmed",
     lastVerified: "2026-11-28"
   },
 
@@ -352,10 +372,11 @@ const housingResources = [
     howToAccess: "Call the Renters Helpline during office hours or review its online tenant resources.",
     phone: "(916) 389-7877",
     status: "Operating; contact for assistance",
-    availabilityNote: "Published office hours are Monday through Friday, 8:30 a.m. to 5:00 p.m. Services are free. The program serves Sacramento County and participating cities, including Sacramento, Elk Grove, Rancho Cordova, Folsom, and Citrus Heights.",
+    availabilityNote: "Published office hours are Monday through Friday, 8:30 a.m. to 5:00 p.m. Services are free. The program serves Sacramento County and participating cities, including Sacramento, Elk Grove, Rancho Cordova, Folsom, and Citrus Heights. Confirm service coverage for your specific address.",
     applicationUrl: "https://www.rentershelpline.org/",
     sourceUrl: "https://www.rentershelpline.org/about-us",
     sourceName: "Sacramento Renters Helpline",
+    verificationStatus: "official-contact and published-hours information reviewed",
     lastVerified: "2026-11-28"
   },
 
@@ -371,10 +392,11 @@ const housingResources = [
     howToAccess: "Call WEAVE's 24-hour Support and Information Line for confidential assistance and shelter intake information.",
     phone: "(916) 920-2952",
     status: "Confidential intake; placement depends on availability",
-    availabilityNote: "Shelter locations are confidential. Transitional housing is not a direct-entry program and is not guaranteed after emergency shelter.",
+    availabilityNote: "Shelter locations are confidential. Transitional housing is not a direct-entry program and is not guaranteed after emergency shelter. Current shelter capacity must be confirmed through intake.",
     applicationUrl: "https://www.weaveinc.org/safe-shelter",
     sourceUrl: "https://www.weaveinc.org/get-help",
     sourceName: "WEAVE",
+    verificationStatus: "official-contact information reviewed; live shelter capacity not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -387,10 +409,11 @@ const housingResources = [
     howToAccess: "Call the 24-hour multilingual helpline for confidential support and an intake discussion.",
     phone: "(916) 428-3271",
     status: "Confidential intake; availability varies",
-    availabilityNote: "Emergency shelter and transitional housing are subject to eligibility and capacity. Shelter location is confidential.",
+    availabilityNote: "Emergency shelter and transitional housing are subject to eligibility and capacity. Shelter location is confidential. Contact the helpline for current intake information.",
     applicationUrl: "https://www.my-sisters-house.org/shelter-housing",
     sourceUrl: "https://www.my-sisters-house.org/contact",
     sourceName: "My Sister's House",
+    verificationStatus: "official-contact information reviewed; live shelter capacity not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -403,11 +426,12 @@ const housingResources = [
     howToAccess: "Contact the Family Justice Center and ask about current housing support, safety planning, and referrals.",
     phone: "(916) 875-4673",
     status: "Program intake and eligibility screening",
-    availabilityNote: "Financial assistance and shelter are not guaranteed. Services depend on individual circumstances and available resources.",
+    availabilityNote: "Financial assistance and shelter are not guaranteed. Services depend on individual circumstances and available resources. Ask about current intake and referral options.",
     applicationUrl: "https://www.sacramentofjc.org/shelterhousing",
     sourceUrl: "https://www.sacramentofjc.org/shelterhousing",
     sourceName: "Sacramento Regional Family Justice Center",
-    lastVerified: "2026-11-24"
+    verificationStatus: "official-contact information reviewed; current assistance availability not verified",
+    lastVerified: "2026-11-28"
   },
 
   // UTILITY ASSISTANCE
@@ -422,10 +446,11 @@ const housingResources = [
     howToAccess: "Contact Community Resource Project or use its official utility assistance page to review eligibility and application instructions.",
     phone: "Sacramento: (916) 567-5200; Yuba/Sutter: (530) 671-7590",
     status: "Application and funding dependent",
-    availabilityNote: "The 2026 published income guidelines and other eligibility rules apply. Processing can take approximately 8-12 weeks. Continue paying utility bills while an application is pending.",
+    availabilityNote: "Published income guidelines and other eligibility rules apply. Processing can take approximately 8–12 weeks. Continue paying utility bills while an application is pending. Confirm current funding and application procedures.",
     applicationUrl: "https://www.communityresourceproject.org/Services/Utility-Assistance",
     sourceUrl: "https://www.communityresourceproject.org/Services/Utility-Assistance",
     sourceName: "Community Resource Project",
+    verificationStatus: "official-program and contact information reviewed; current funding not verified",
     lastVerified: "2026-11-28"
   },
   {
@@ -433,15 +458,16 @@ const housingResources = [
     name: "Salvation Army Sacramento Rent and Utility Assistance",
     category: "Utility and Rental Assistance",
     area: "Sacramento County",
-    description: "May provide limited rental, move-in, emergency lodging, and utility assistance for eligible households.",
+    description: "The Salvation Army may offer limited emergency assistance through local programs. Specific rental, move-in, lodging, and utility assistance services must be confirmed with the local office.",
     whoItMayHelp: "Eligible low-income households and people experiencing financial hardship.",
-    howToAccess: "Contact Salvation Army Sacramento Family Services and ask about current assistance appointments, eligibility, and required documents.",
-    phone: "(916) 469-4600",
-    status: "Program-specific screening and funding",
-    availabilityNote: "Assistance is limited and program-specific. Ask which services are currently funded and what documentation is required before traveling or applying.",
+    howToAccess: "Contact The Salvation Army Sacramento through its official website or ask 211 about currently available Salvation Army rental and utility assistance referrals.",
+    phone: "211 for current Sacramento County referrals; no direct rental-assistance intake number confirmed",
+    status: "Program-specific screening and funding; direct intake not confirmed",
+    availabilityNote: "Assistance is limited and program-specific. Do not travel to a location or assume funding is available without confirming the service, eligibility, appointment process, and required documents.",
     applicationUrl: "https://www.salvationarmyusa.org/ca/sacramento/",
     sourceUrl: "https://www.salvationarmyusa.org/ca/sacramento/",
     sourceName: "The Salvation Army Sacramento",
+    verificationStatus: "organization website reviewed; specific rental-assistance intake not confirmed",
     lastVerified: "2026-11-28"
   },
 
@@ -457,10 +483,11 @@ const housingResources = [
     howToAccess: "Call the Sacramento office during general intake hours. Ask about housing, eviction notices, subsidized housing, or public benefits.",
     phone: "(916) 551-2150; evening intake message line: (866) 815-5990",
     status: "Eligibility screening; intake capacity is limited",
-    availabilityNote: "General intake is Monday, Tuesday, Thursday, and Friday, 8:30 a.m. to noon and 1:00 p.m. to 5:00 p.m., or until full. Calling at 8:30 a.m. is recommended. Evening intake messages may be left for qualifying scheduling barriers.",
+    availabilityNote: "Published general intake hours are Monday, Tuesday, Thursday, and Friday, 8:30 a.m. to noon and 1:00 p.m. to 5:00 p.m., or until full. Calling at 8:30 a.m. is recommended. Evening intake messages may be left for qualifying scheduling barriers. Confirm current hours before relying on them.",
     applicationUrl: "https://lsnc.net/office/sacramento",
     sourceUrl: "https://lsnc.net/office/sacramento",
     sourceName: "Legal Services of Northern California",
+    verificationStatus: "official-contact and published-hours information reviewed",
     lastVerified: "2026-11-28"
   },
   {
@@ -473,10 +500,11 @@ const housingResources = [
     howToAccess: "Visit the Carol Miller Justice Center for walk-in assistance or call the clinic's phone consultation line. Email consultation is also available.",
     phone: "(916) 875-7846",
     status: "Free legal information and consultation",
-    availabilityNote: "Walk-in assistance is first-come, first-served. Phone messages may be returned within two business days. The clinic provides legal information and guidance, not full legal representation.",
+    availabilityNote: "Walk-in assistance is first-come, first-served. Phone messages may be returned within two business days. The clinic provides legal information and guidance, not full legal representation. Confirm current clinic hours before visiting.",
     applicationUrl: "https://www.saccourt.ca.gov/self-help/advisory-clinic-for-small-claims-and-unlawful-detainer",
     sourceUrl: "https://www.saccourt.ca.gov/self-help/advisory-clinic-for-small-claims-and-unlawful-detainer",
     sourceName: "Sacramento Superior Court",
+    verificationStatus: "official-court contact and service information reviewed",
     lastVerified: "2026-11-28"
   }
 ];

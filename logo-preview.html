@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOMEWARD AI | Logo Preview</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f8edf1;
+  font-family: "Segoe Print", "Bradley Hand",
+               "Comic Sans MS", cursive;
+}
+
+.logo-card {
+  width: min(100%, 1000px);
+  padding: 35px 24px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 25%,
+    #fff7f3 0%, #f7e4ed 55%, #eee0f0 100%);
+  box-shadow: 0 18px 55px #653b6120;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordmark {
+  font-family: "Segoe Print", "Bradley Hand",
+               "Comic Sans MS", cursive;
+  font-size: 66px;
+  fill: #652d43;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-family: "Segoe Print", "Bradley Hand",
+               "Comic Sans MS", cursive;
+  font-size: 24px;
+  fill: #653b61;
+}
+
+.signature {
+  font-family: "Segoe Print", "Bradley Hand",
+               "Comic Sans MS", cursive;
+  font-size: 19px;
+  fill: #8a597c;
+  font-style: italic;
+}
+
+.mtp {
+  font-family: "Segoe Print", "Bradley Hand",
+               "Comic Sans MS", cursive;
+  font-size: 15px;
+  font-style: italic;
+  fill: #70415f;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .logo-card {
+    padding: 18px 10px;
+  }
+
+  .wordmark {
+    font-size: 62px;
+  }
+
+  .tagline {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo-card">
+
+<svg viewBox="0 0 900 790"
+     xmlns="http://www.w3.org/2000/svg"
+     role="img"
+     aria-label="HOMEWARD AI logo">
+
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#d9a6c9"/>
+    <stop offset="55%" stop-color="#f4c5ce"/>
+    <stop offset="100%" stop-color="#a99AAF"/>
+  </linearGradient>
+
+  <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#652d43"/>
+    <stop offset="50%" stop-color="#c58eae"/>
+    <stop offset="100%" stop-color="#70415f"/>
+  </linearGradient>
+
+  <radialGradient id="glow">
+    <stop offset="0%" stop-color="#fff7dc"/>
+    <stop offset="100%" stop-color="#e9b4cb" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Soft sunset and framing arc -->
+<circle cx="450" cy="230" r="220" fill="url(#glow)"/>
+<path d="M170 330 C90 115 250 30 450 30
+         C650 30 810 115 730 330"
+      fill="none" stroke="#70415f"
+      stroke-width="4" stroke-linecap="round"/>
+
+<!-- Home -->
+<path d="M290 310 L450 170 L610 310"
+      fill="none" stroke="#652d43"
+      stroke-width="15" stroke-linejoin="round"/>
+
+<path d="M325 300 V440 H575 V300"
+      fill="none" stroke="#652d43"
+      stroke-width="13" stroke-linejoin="round"/>
+
+<!-- Warm window -->
+<rect x="423" y="235" width="54" height="54"
+      rx="4" fill="#f7d6b0"/>
+<path d="M450 235 V289 M423 262 H477"
+      stroke="#9a5876" stroke-width="4"/>
+
+<!-- Heart inside the home -->
+<path d="M450 405
+ C390 365 390 320 425 320
+ C445 320 450 340 450 340
+ C450 340 465 320 485 320
+ C520 320 510 370 450 405Z"
+      fill="#bd7ba6"/>
+
+<!-- Winding path -->
+<path d="M450 405
+ C415 470 325 475 275 525
+ C380 510 480 535 620 620
+ C565 535 510 480 450 405Z"
+      fill="url(#path)" opacity=".95"/>
+
+<path d="M450 415
+ C420 465 365 490 330 520
+ C425 495 510 535 570 585"
+      fill="none" stroke="#f9e6ee"
+      stroke-width="5" stroke-linecap="round"/>
+
+<!-- Hummingbird -->
+<path d="M650 205
+ C700 145 745 155 760 185
+ C720 188 690 215 675 250
+ C665 275 645 278 625 265
+ C650 255 655 230 650 205Z"
+      fill="#70415f"/>
+
+<path d="M645 218
+ C600 150 620 105 665 120
+ C685 145 675 180 645 218Z"
+      fill="#a99AAF"/>
+
+<path d="M632 253
+ C600 240 570 240 540 250
+ C580 260 600 275 625 270Z"
+      fill="#70415f"/>
+
+<circle cx="652" cy="221" r="4" fill="#fff7f3"/>
+
+<!-- Heart-shaped accent -->
+<path d="M140 410 C120 385 90 400 110 425
+ C125 445 140 455 140 455
+ C140 455 160 435 175 415
+ C190 390 155 385 140 410Z"
+      fill="none" stroke="#bd7ba6"
+      stroke-width="4"/>
+
+<!-- Hidden personal mark -->
+<text x="707" y="430" class="mtp"
+      transform="rotate(-9 707 430)">MTP</text>
+
+<!-- Main name -->
+<text x="450" y="690"
+      text-anchor="middle"
+      class="wordmark">HOMEWARD AI</text>
+
+<!-- Slogan -->
+<text x="450" y="735"
+      text-anchor="middle"
+      class="tagline">
+  Old Paths Won't Open New Doors.
+</text>
+
+<!-- Small handwritten-style signature detail -->
+<path d="M300 755 Q450 775 600 755"
+      fill="none" stroke="#a99AAF"
+      stroke-width="2" stroke-linecap="round"/>
+
+</svg>
+
+</div>
+</body>
+</html>

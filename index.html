@@ -31,14 +31,9 @@
   <header class="site-header">
     <div class="container header-content">
 
-      <a
-        href="#home"
-        class="brand-lockup"
-        aria-label="HOMEWARD AI Home"
-      >
+      <a href="#home" class="brand-lockup" aria-label="HOMEWARD AI Home">
 
         <span class="brand-emblem">
-
           <svg
             viewBox="0 0 64 64"
             xmlns="http://www.w3.org/2000/svg"
@@ -46,7 +41,6 @@
             aria-label="Home and heart emblem with hummingbird"
           >
 
-            <!-- Home outline -->
             <path
               d="M10 30 L32 12 L54 30"
               fill="none"
@@ -65,13 +59,11 @@
               stroke-linejoin="round"
             />
 
-            <!-- Heart -->
             <path
               d="M32 43 C27 39 23 36 23 32 C23 27 30 25 32 31 C35 25 41 27 41 32 C41 36 36 40 32 43 Z"
               fill="#A99AAF"
             />
 
-            <!-- Hummingbird -->
             <path
               d="M43 13 C47 8 52 9 55 12 C51 12 49 15 47 18 L42 20 L45 16 L39 15 Z"
               fill="#652D43"
@@ -86,11 +78,9 @@
             />
 
           </svg>
-
         </span>
 
         <span class="brand-wordmark">
-
           <span class="brand-name">
             HOMEWARD <span>AI</span>
           </span>
@@ -98,7 +88,6 @@
           <span class="brand-tagline">
             Old Paths Won't Open New Doors.
           </span>
-
         </span>
 
       </a>
@@ -310,6 +299,9 @@
 
           <form id="affordability-form">
 
+            <!-- HOUSEHOLD -->
+            <h3>Household Information</h3>
+
             <div class="calculator-grid">
 
               <div class="form-group">
@@ -352,23 +344,165 @@
               </div>
 
               <div class="form-group">
-                <label for="monthly-income">
-                  Monthly income before taxes ($)
+                <label for="accessibility-needs">
+                  Accessibility needs
+                </label>
+
+                <select id="accessibility-needs">
+                  <option value="none">
+                    No accessibility needs reported
+                  </option>
+
+                  <option value="mobility">
+                    Mobility accommodations
+                  </option>
+
+                  <option value="sensory">
+                    Sensory accommodations
+                  </option>
+
+                  <option value="medical">
+                    Medical or health-related accommodations
+                  </option>
+
+                  <option value="other">
+                    Other accessibility needs
+                  </option>
+
+                  <option value="prefer-not">
+                    Prefer not to disclose
+                  </option>
+                </select>
+              </div>
+
+            </div>
+
+
+            <!-- INCOME -->
+            <h3>Monthly Household Income</h3>
+
+            <p>
+              Enter the amounts your household receives each month.
+              Leave fields blank or enter zero if a source does not apply.
+            </p>
+
+            <div class="calculator-grid">
+
+              <div class="form-group">
+                <label for="employment-income">
+                  Employment income before taxes ($)
                 </label>
 
                 <input
                   type="number"
-                  id="monthly-income"
+                  id="employment-income"
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="self-employment">
+                  Self-employment income ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="self-employment"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="ssi-income">
+                  SSI income ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="ssi-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="ssdi-income">
+                  SSDI income ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="ssdi-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="social-security">
+                  Social Security or retirement ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="social-security"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="calworks-income">
+                  CalWORKs or public assistance ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="calworks-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="child-support">
+                  Child support ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="child-support"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="unemployment-income">
+                  Unemployment income ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="unemployment-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
                 >
               </div>
 
               <div class="form-group">
                 <label for="other-income">
-                  Benefits and other monthly income ($)
+                  Other recurring income ($)
                 </label>
 
                 <input
@@ -377,28 +511,173 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
                 >
               </div>
 
               <div class="form-group">
-                <label for="monthly-expenses">
-                  Monthly expenses ($)
+                <label for="irregular-income">
+                  Irregular income averaged monthly ($)
                 </label>
 
                 <input
                   type="number"
-                  id="monthly-expenses"
+                  id="irregular-income"
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  required
                 >
               </div>
 
               <div class="form-group">
+                <label for="take-home-income">
+                  Monthly take-home income, if known ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="take-home-income"
+                  min="0"
+                  step="0.01"
+                  placeholder="Optional"
+                >
+              </div>
+
+            </div>
+
+
+            <!-- EXPENSES -->
+            <h3>Monthly Household Expenses</h3>
+
+            <p>
+              Enter recurring expenses. Avoid including the rent you are
+              evaluating below so the calculator does not subtract it twice.
+            </p>
+
+            <div class="calculator-grid">
+
+              <div class="form-group">
+                <label for="food-expense">
+                  Food and household supplies ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="food-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="utilities-expense">
+                  Current household utilities ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="utilities-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="transport-expense">
+                  Transportation ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="transport-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="childcare-expense">
+                  Childcare ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="childcare-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="medical-expense">
+                  Medical expenses ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="medical-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="insurance-expense">
+                  Insurance ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="insurance-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="debt-expense">
+                  Debt payments ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="debt-expense"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="other-expenses">
+                  Other recurring expenses ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="other-expenses"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+            </div>
+
+
+            <!-- HOUSING COSTS -->
+            <h3>Expected Housing Costs</h3>
+
+            <div class="calculator-grid">
+
+              <div class="form-group">
                 <label for="monthly-rent">
-                  Estimated monthly rent ($)
+                  Expected monthly rent ($)
                 </label>
 
                 <input
@@ -407,9 +686,30 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
                 >
               </div>
+
+              <div class="form-group">
+                <label for="housing-utilities">
+                  Estimated monthly utilities at new housing ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="housing-utilities"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                >
+              </div>
+
+            </div>
+
+
+            <!-- MOVE-IN COSTS -->
+            <h3>Estimated Move-In Costs</h3>
+
+            <div class="calculator-grid">
 
               <div class="form-group">
                 <label for="security-deposit">
@@ -422,13 +722,12 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
                 >
               </div>
 
               <div class="form-group">
                 <label for="moving-costs">
-                  Moving costs ($)
+                  Moving expenses ($)
                 </label>
 
                 <input
@@ -437,13 +736,12 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
                 >
               </div>
 
               <div class="form-group">
                 <label for="utility-deposits">
-                  Utility deposits ($)
+                  Utility deposits or connection fees ($)
                 </label>
 
                 <input
@@ -452,13 +750,26 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="first-last-rent">
+                  Additional first or last month's rent ($)
+                </label>
+
+                <input
+                  type="number"
+                  id="first-last-rent"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
                 >
               </div>
 
               <div class="form-group">
                 <label for="available-savings">
-                  Money available for move-in ($)
+                  Money currently available for move-in ($)
                 </label>
 
                 <input
@@ -467,11 +778,11 @@
                   min="0"
                   step="0.01"
                   placeholder="0"
-                  value="0"
                 >
               </div>
 
             </div>
+
 
             <button type="submit" class="button">
               Calculate My Estimate
@@ -479,7 +790,12 @@
 
           </form>
 
-          <div id="calculator-results" aria-live="polite">
+
+          <!-- CALCULATOR RESULTS -->
+          <div
+            id="calculator-results"
+            aria-live="polite"
+          >
             <p>Your affordability results will appear here.</p>
           </div>
 

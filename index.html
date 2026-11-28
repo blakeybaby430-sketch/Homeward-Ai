@@ -33,62 +33,11 @@
 
       <a href="#home" class="brand-lockup" aria-label="HOMEWARD AI Home">
 
-        <span class="brand-emblem">
-          <svg
-            viewBox="0 0 64 64"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Home and heart emblem with hummingbird"
-          >
-
-            <path
-              d="M10 30 L32 12 L54 30"
-              fill="none"
-              stroke="#653B61"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <path
-              d="M17 27 V51 H47 V27"
-              fill="none"
-              stroke="#653B61"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <path
-              d="M32 43 C27 39 23 36 23 32 C23 27 30 25 32 31 C35 25 41 27 41 32 C41 36 36 40 32 43 Z"
-              fill="#A99AAF"
-            />
-
-            <path
-              d="M43 13 C47 8 52 9 55 12 C51 12 49 15 47 18 L42 20 L45 16 L39 15 Z"
-              fill="#652D43"
-            />
-
-            <path
-              d="M46 13 L51 5"
-              fill="none"
-              stroke="#652D43"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-
-          </svg>
-        </span>
-
-        <span class="brand-wordmark">
-          <span class="brand-name">
-            HOMEWARD <span>AI</span>
-          </span>
-
-          <span class="brand-tagline">
-            Old Paths Won't Open New Doors.
-          </span>
-        </span>
+        <img
+          src="homeward-ai-logo.png"
+          alt="HOMEWARD AI logo with a home, heart, hummingbird, winding path, handwritten slogan, and Love Dad"
+          style="display:block; width:210px; max-width:35vw; height:auto; object-fit:contain;"
+        >
 
       </a>
 
@@ -306,72 +255,28 @@
 
               <div class="form-group">
                 <label for="adults">Number of adults</label>
-
-                <input
-                  type="number"
-                  id="adults"
-                  min="0"
-                  max="20"
-                  value="1"
-                  required
-                >
+                <input type="number" id="adults" min="0" max="20" value="1" required>
               </div>
 
               <div class="form-group">
                 <label for="children">Number of children</label>
-
-                <input
-                  type="number"
-                  id="children"
-                  min="0"
-                  max="20"
-                  value="0"
-                  required
-                >
+                <input type="number" id="children" min="0" max="20" value="0" required>
               </div>
 
               <div class="form-group">
                 <label for="bedrooms">Bedrooms needed</label>
-
-                <input
-                  type="number"
-                  id="bedrooms"
-                  min="0"
-                  max="10"
-                  value="1"
-                  required
-                >
+                <input type="number" id="bedrooms" min="0" max="10" value="1" required>
               </div>
 
               <div class="form-group">
-                <label for="accessibility-needs">
-                  Accessibility needs
-                </label>
-
+                <label for="accessibility-needs">Accessibility needs</label>
                 <select id="accessibility-needs">
-                  <option value="none">
-                    No accessibility needs reported
-                  </option>
-
-                  <option value="mobility">
-                    Mobility accommodations
-                  </option>
-
-                  <option value="sensory">
-                    Sensory accommodations
-                  </option>
-
-                  <option value="medical">
-                    Medical or health-related accommodations
-                  </option>
-
-                  <option value="other">
-                    Other accessibility needs
-                  </option>
-
-                  <option value="prefer-not">
-                    Prefer not to disclose
-                  </option>
+                  <option value="none">No accessibility needs reported</option>
+                  <option value="mobility">Mobility accommodations</option>
+                  <option value="sensory">Sensory accommodations</option>
+                  <option value="medical">Medical or health-related accommodations</option>
+                  <option value="other">Other accessibility needs</option>
+                  <option value="prefer-not">Prefer not to disclose</option>
                 </select>
               </div>
 
@@ -389,157 +294,58 @@
             <div class="calculator-grid">
 
               <div class="form-group">
-                <label for="employment-income">
-                  Employment income before taxes ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="employment-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="employment-income">Employment income before taxes ($)</label>
+                <input type="number" id="employment-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="self-employment">
-                  Self-employment income ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="self-employment"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="self-employment">Self-employment income ($)</label>
+                <input type="number" id="self-employment" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="ssi-income">
-                  SSI income ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="ssi-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="ssi-income">SSI income ($)</label>
+                <input type="number" id="ssi-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="ssdi-income">
-                  SSDI income ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="ssdi-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="ssdi-income">SSDI income ($)</label>
+                <input type="number" id="ssdi-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="social-security">
-                  Social Security or retirement ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="social-security"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="social-security">Social Security or retirement ($)</label>
+                <input type="number" id="social-security" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="calworks-income">
-                  CalWORKs or public assistance ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="calworks-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="calworks-income">CalWORKs or public assistance ($)</label>
+                <input type="number" id="calworks-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="child-support">
-                  Child support ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="child-support"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="child-support">Child support ($)</label>
+                <input type="number" id="child-support" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="unemployment-income">
-                  Unemployment income ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="unemployment-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="unemployment-income">Unemployment income ($)</label>
+                <input type="number" id="unemployment-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="other-income">
-                  Other recurring income ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="other-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="other-income">Other recurring income ($)</label>
+                <input type="number" id="other-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="irregular-income">
-                  Irregular income averaged monthly ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="irregular-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="irregular-income">Irregular income averaged monthly ($)</label>
+                <input type="number" id="irregular-income" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="take-home-income">
-                  Monthly take-home income, if known ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="take-home-income"
-                  min="0"
-                  step="0.01"
-                  placeholder="Optional"
-                >
+                <label for="take-home-income">Monthly take-home income, if known ($)</label>
+                <input type="number" id="take-home-income" min="0" step="0.01" placeholder="Optional">
               </div>
 
             </div>
@@ -556,115 +362,43 @@
             <div class="calculator-grid">
 
               <div class="form-group">
-                <label for="food-expense">
-                  Food and household supplies ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="food-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="food-expense">Food and household supplies ($)</label>
+                <input type="number" id="food-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="utilities-expense">
-                  Current household utilities ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="utilities-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="utilities-expense">Current household utilities ($)</label>
+                <input type="number" id="utilities-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="transport-expense">
-                  Transportation ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="transport-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="transport-expense">Transportation ($)</label>
+                <input type="number" id="transport-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="childcare-expense">
-                  Childcare ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="childcare-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="childcare-expense">Childcare ($)</label>
+                <input type="number" id="childcare-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="medical-expense">
-                  Medical expenses ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="medical-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="medical-expense">Medical expenses ($)</label>
+                <input type="number" id="medical-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="insurance-expense">
-                  Insurance ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="insurance-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="insurance-expense">Insurance ($)</label>
+                <input type="number" id="insurance-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="debt-expense">
-                  Debt payments ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="debt-expense"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="debt-expense">Debt payments ($)</label>
+                <input type="number" id="debt-expense" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="other-expenses">
-                  Other recurring expenses ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="other-expenses"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="other-expenses">Other recurring expenses ($)</label>
+                <input type="number" id="other-expenses" min="0" step="0.01" placeholder="0">
               </div>
 
             </div>
@@ -676,31 +410,13 @@
             <div class="calculator-grid">
 
               <div class="form-group">
-                <label for="monthly-rent">
-                  Expected monthly rent ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="monthly-rent"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="monthly-rent">Expected monthly rent ($)</label>
+                <input type="number" id="monthly-rent" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="housing-utilities">
-                  Estimated monthly utilities at new housing ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="housing-utilities"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="housing-utilities">Estimated monthly utilities at new housing ($)</label>
+                <input type="number" id="housing-utilities" min="0" step="0.01" placeholder="0">
               </div>
 
             </div>
@@ -712,77 +428,31 @@
             <div class="calculator-grid">
 
               <div class="form-group">
-                <label for="security-deposit">
-                  Security deposit ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="security-deposit"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="security-deposit">Security deposit ($)</label>
+                <input type="number" id="security-deposit" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="moving-costs">
-                  Moving expenses ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="moving-costs"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="moving-costs">Moving expenses ($)</label>
+                <input type="number" id="moving-costs" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="utility-deposits">
-                  Utility deposits or connection fees ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="utility-deposits"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="utility-deposits">Utility deposits or connection fees ($)</label>
+                <input type="number" id="utility-deposits" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="first-last-rent">
-                  Additional first or last month's rent ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="first-last-rent"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="first-last-rent">Additional first or last month's rent ($)</label>
+                <input type="number" id="first-last-rent" min="0" step="0.01" placeholder="0">
               </div>
 
               <div class="form-group">
-                <label for="available-savings">
-                  Money currently available for move-in ($)
-                </label>
-
-                <input
-                  type="number"
-                  id="available-savings"
-                  min="0"
-                  step="0.01"
-                  placeholder="0"
-                >
+                <label for="available-savings">Money currently available for move-in ($)</label>
+                <input type="number" id="available-savings" min="0" step="0.01" placeholder="0">
               </div>
 
             </div>
-
 
             <button type="submit" class="button">
               Calculate My Estimate
@@ -790,12 +460,7 @@
 
           </form>
 
-
-          <!-- CALCULATOR RESULTS -->
-          <div
-            id="calculator-results"
-            aria-live="polite"
-          >
+          <div id="calculator-results" aria-live="polite">
             <p>Your affordability results will appear here.</p>
           </div>
 
@@ -811,7 +476,6 @@
 
         <div class="section-heading">
           <p class="eyebrow">HOW HOMEWARD AI WORKS</p>
-
           <h2>One step at a time.</h2>
         </div>
 
@@ -819,7 +483,6 @@
 
           <article class="feature-card">
             <h3>1. Understand Your Situation</h3>
-
             <p>
               Identify immediate needs, household circumstances,
               accessibility needs, and financial considerations.
@@ -828,7 +491,6 @@
 
           <article class="feature-card">
             <h3>2. Explore Your Options</h3>
-
             <p>
               Find relevant housing programs, emergency resources,
               financial assistance, and alternative pathways.
@@ -837,7 +499,6 @@
 
           <article class="feature-card">
             <h3>3. Take Practical Steps</h3>
-
             <p>
               Understand application processes, required documents,
               contacts, and questions to ask providers.
@@ -846,7 +507,6 @@
 
           <article class="feature-card">
             <h3>4. Keep Moving Forward</h3>
-
             <p>
               Navigate follow-ups, housing barriers, tenant resources,
               and steps toward maintaining stable housing.
@@ -865,7 +525,6 @@
 
         <div class="section-heading">
           <p class="eyebrow">OUR COMMITMENT</p>
-
           <h2>Built around dignity, accuracy, and access.</h2>
         </div>
 
@@ -873,7 +532,6 @@
 
           <article class="feature-card">
             <h3>Free Access</h3>
-
             <p>
               Essential housing navigation information should be
               accessible without a subscription or payment.
@@ -882,7 +540,6 @@
 
           <article class="feature-card">
             <h3>Accurate Information</h3>
-
             <p>
               Program rules, application links, eligibility,
               and availability should be verified and clearly labeled.
@@ -891,7 +548,6 @@
 
           <article class="feature-card">
             <h3>No False Promises</h3>
-
             <p>
               Resources are not guarantees of funding, placement,
               eligibility, or immediate housing availability.
@@ -900,7 +556,6 @@
 
           <article class="feature-card">
             <h3>Respect and Privacy</h3>
-
             <p>
               People deserve clear information without judgment,
               unnecessary personal questions, or pressure to disclose
@@ -920,7 +575,6 @@
 
         <div class="section-heading">
           <p class="eyebrow">A GROWING PROJECT</p>
-
           <h2>Starting locally. Building for everyone.</h2>
         </div>
 

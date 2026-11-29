@@ -877,6 +877,161 @@
 
     results.appendChild(reminders);
 
+    // --------------------------------------------------
+    // PERSONAL HOUSING ACTION TRACKER
+    // --------------------------------------------------
+
+    const trackerKey = "homewardHousingActionTracker";
+    let savedTracker = {};
+
+    try {
+      savedTracker = JSON.parse(localStorage.getItem(trackerKey) || "{}");
+
+      if (!savedTracker || typeof savedTracker !== "object") {
+        savedTracker = {};
+      }
+    } catch (error) {
+      savedTracker = {};
+    }
+
+    const trackerSection = makeElement("section", "housing-action-tracker");
+
+    trackerSection.appendChild(
+      makeElement("h3", "", "Your Housing Action Tracker")
+    );
+
+    trackerSection.appendChild(
+      makeElement(
+        "p",
+        "",
+        "Track the avenues you pursue, what happened, and what needs to happen next. Entries are saved in this browser on this device."
+      )
+    );
+
+    const trackerItems = [
+      ...matchedResources.map(function (resource) {
+        return {
+          key: "resource:" + resource.id,
+          title: resource.name || "Housing resource",
+          kind: "Resource"
+        };
+      }),
+      ...selectedPathways.map(function (pathway) {
+        return {
+          key: "pathway:" + pathway.id,
+          title: pathway.title,
+          kind: "Additional avenue"
+        };
+      })
+    ];
+
+    const trackerStatuses = [
+      "Not started",
+      "Contacted",
+      "Applied",
+      "Waiting",
+      "Denied",
+      "Completed"
+    ];
+
+    trackerItems.forEach(function (item) {
+      const entry = savedTracker[item.key] || {};
+      const card = makeElement("article", "pathway-card");
+
+      card.appendChild(makeElement("h4", "", item.title));
+      card.appendChild(makeElement("p", "resource-meta", item.kind));
+
+      const statusLabel = makeElement("label", "", "Progress status");
+      const statusSelect = document.createElement("select");
+
+      statusSelect.setAttribute(
+        "aria-label",
+        "Progress status for " + item.title
+      );
+
+      trackerStatuses.forEach(function (status) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        statusSelect.appendChild(option);
+      });
+
+      statusSelect.value = trackerStatuses.includes(entry.status)
+        ? entry.status
+        : "Not started";
+
+      card.appendChild(statusLabel);
+      card.appendChild(statusSelect);
+
+      const notesLabel = makeElement("label", "", "Contact notes or outcome");
+      const notes = document.createElement("textarea");
+
+      notes.rows = 3;
+      notes.placeholder =
+        "Record who you spoke with, what they said, or why this avenue did not work.";
+      notes.value = entry.notes || "";
+
+      card.appendChild(notesLabel);
+      card.appendChild(notes);
+
+      const nextLabel = makeElement("label", "", "Next action");
+      const nextAction = document.createElement("textarea");
+
+      nextAction.rows = 2;
+      nextAction.placeholder = "What needs to happen next?";
+      nextAction.value = entry.nextAction || "";
+
+      card.appendChild(nextLabel);
+      card.appendChild(nextAction);
+
+      const dateLabel = makeElement("label", "", "Follow-up date");
+      const followUp = document.createElement("input");
+
+      followUp.type = "date";
+      followUp.value = entry.followUp || "";
+
+      card.appendChild(dateLabel);
+      card.appendChild(followUp);
+
+      const saveMessage = makeElement(
+        "p",
+        "resource-verified",
+        "Changes save automatically."
+      );
+
+      card.appendChild(saveMessage);
+
+      function saveEntry() {
+        savedTracker[item.key] = {
+          status: statusSelect.value,
+          notes: notes.value,
+          nextAction: nextAction.value,
+          followUp: followUp.value
+        };
+
+        try {
+          localStorage.setItem(
+            trackerKey,
+            JSON.stringify(savedTracker)
+          );
+
+          saveMessage.textContent = "Saved in this browser.";
+        } catch (error) {
+          saveMessage.textContent =
+            "Could not save locally. This browser may block storage or be out of space.";
+        }
+      }
+
+      statusSelect.addEventListener("change", saveEntry);
+      notes.addEventListener("input", saveEntry);
+      nextAction.addEventListener("input", saveEntry);
+      followUp.addEventListener("change", saveEntry);
+
+      trackerSection.appendChild(card);
+    });
+
+    results.appendChild(trackerSection);
+
     results.scrollIntoView({
       behavior: "smooth",
       block: "start"

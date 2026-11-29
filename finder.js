@@ -218,6 +218,87 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // --------------------------------------------------
+  // FORMAT VERIFICATION INFORMATION
+  // --------------------------------------------------
+
+  function createVerificationSection(resource) {
+    const section = document.createElement("div");
+    section.className = "resource-verification";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Information verification";
+    section.appendChild(heading);
+
+    const rawStatus = resource.verificationStatus;
+
+    const statusItems = Array.isArray(rawStatus)
+      ? rawStatus
+      : typeof rawStatus === "string"
+        ? rawStatus.split(";")
+        : [];
+
+    if (!statusItems.length) {
+      const message = document.createElement("p");
+      message.textContent =
+        "Verification status has not yet been recorded.";
+      section.appendChild(message);
+    } else {
+      const list = document.createElement("ul");
+
+      statusItems.forEach(function (item) {
+        const status = String(item).trim();
+
+        if (!status) return;
+
+        const normalized = status.toLowerCase();
+        let readableStatus = status
+          .replace(/[-_]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (normalized.includes("official-source-reviewed")) {
+          readableStatus =
+            "Published information reviewed against an official source.";
+        } else if (
+          normalized.includes("live availability not verified") ||
+          normalized.includes("availability not verified")
+        ) {
+          readableStatus =
+            "Live openings, waitlists, and current intake have not been confirmed.";
+        } else if (
+          normalized.includes("live availability verified") ||
+          normalized.includes("availability confirmed")
+        ) {
+          readableStatus =
+            "Live availability was checked. Contact the provider to confirm it has not changed.";
+        }
+
+        const listItem = document.createElement("li");
+        listItem.textContent = readableStatus;
+        list.appendChild(listItem);
+      });
+
+      section.appendChild(list);
+    }
+
+    const reminder = document.createElement("p");
+    reminder.className = "verification-reminder";
+    reminder.textContent =
+      "Program openings, eligibility, and intake procedures can change. Contact the provider before relying on this information.";
+    section.appendChild(reminder);
+
+    if (resource.lastVerified) {
+      const date = document.createElement("p");
+      date.className = "resource-verified";
+      date.textContent =
+        "Last reviewed: " + resource.lastVerified;
+      section.appendChild(date);
+    }
+
+    return section;
+  }
+
+  // --------------------------------------------------
   // CREATE RESOURCE CARDS
   // --------------------------------------------------
 
@@ -263,6 +344,9 @@ document.addEventListener("DOMContentLoaded", function () {
       card.appendChild(paragraph);
     });
 
+    // Display verification information on every resource card.
+    card.appendChild(createVerificationSection(resource));
+
     const links = document.createElement("div");
     links.className = "resource-links";
 
@@ -290,14 +374,6 @@ document.addEventListener("DOMContentLoaded", function () {
       card.appendChild(links);
     }
 
-    if (resource.lastVerified) {
-      const verified = document.createElement("p");
-      verified.className = "resource-verified";
-      verified.textContent =
-        "Source information last reviewed: " + resource.lastVerified;
-      card.appendChild(verified);
-    }
-
     return card;
   }
 
@@ -311,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedAudience = audienceSelect.value;
     const selectedNeed = needSelect.value;
 
-    let filteredResources = resources.filter(function (resource) {
+    const filteredResources = resources.filter(function (resource) {
       const searchableText = [
         resource.name,
         resource.category,

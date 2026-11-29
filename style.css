@@ -113,8 +113,6 @@ textarea {
   gap: 22px;
 }
 
-/* Complete illustrated logo */
-
 .brand-lockup {
   display: inline-flex;
   align-items: center;
@@ -749,6 +747,280 @@ button.btn:hover {
 }
 
 /* ==========================================
+   HOUSING DOCUMENT CENTER
+========================================== */
+
+.documents-section {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    #F8F2F7 0%,
+    #F4EFF3 55%,
+    #FBF8F7 100%
+  );
+}
+
+.documents-section .section-heading {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.documents-section .section-heading > p:last-child {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.documents-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(251, 248, 247, 0.92);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Introductory information */
+
+.document-intro {
+  margin-bottom: 25px;
+  padding: 20px 22px;
+  background: #F2EAF2;
+  border-left: 5px solid var(--mulberry);
+  border-radius: 0 13px 13px 0;
+  color: var(--deep-plum);
+}
+
+.document-intro p {
+  margin: 0;
+}
+
+/* Privacy notice */
+
+.document-privacy {
+  margin: 20px 0;
+  padding: 17px 20px;
+  background: #F8F1F4;
+  border: 1px solid #EADCE4;
+  border-radius: 12px;
+  color: var(--reddish-brown);
+  font-size: 0.9rem;
+}
+
+.document-privacy p {
+  margin: 0;
+}
+
+/* Progress panel */
+
+.document-progress {
+  margin: 25px 0 30px;
+  padding: 23px;
+  background: linear-gradient(
+    120deg,
+    #EEE6F0,
+    #F7EEF4
+  );
+  border: 1px solid #DED1E1;
+  border-radius: 15px;
+}
+
+.document-progress h3 {
+  margin: 0 0 8px;
+  color: var(--mulberry);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.document-progress-text {
+  display: block;
+  margin: 8px 0 13px;
+  color: var(--deep-plum);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.document-progress-bar {
+  display: block;
+  width: 100%;
+  height: 13px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 20px;
+  background: #DED5E2;
+}
+
+.document-progress-bar::-webkit-progress-bar {
+  background: #DED5E2;
+  border-radius: 20px;
+}
+
+.document-progress-bar::-webkit-progress-value {
+  background: linear-gradient(
+    90deg,
+    var(--mulberry),
+    var(--merlot)
+  );
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.document-progress-bar::-moz-progress-bar {
+  background: linear-gradient(
+    90deg,
+    var(--mulberry),
+    var(--merlot)
+  );
+  border-radius: 20px;
+}
+
+/* Checklist layout */
+
+.document-checklist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.document-group {
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(73, 51, 75, 0.045);
+}
+
+.document-group h3 {
+  margin: 0 0 8px;
+  padding-bottom: 12px;
+  color: var(--mulberry);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.document-group-description {
+  margin: 0 0 18px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+/* Individual document rows */
+
+.document-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(175px, 220px);
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid #EEE7EF;
+}
+
+.document-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.document-item h4 {
+  margin: 0 0 5px;
+  color: var(--deep-plum);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.document-purpose {
+  margin: 4px 0;
+  color: var(--body-text);
+  font-size: 0.9rem;
+}
+
+.document-guidance {
+  margin: 6px 0 0;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Status selectors */
+
+.document-item select,
+.document-item input,
+.document-item textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  background: #FBF8FB;
+  color: var(--deep-plum);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+.document-item select {
+  cursor: pointer;
+}
+
+.document-item select:focus,
+.document-item input:focus,
+.document-item textarea:focus {
+  outline: 2px solid var(--dusty-lavender);
+  outline-offset: 2px;
+  border-color: var(--mulberry);
+}
+
+/* Save confirmation */
+
+.document-save-message {
+  margin: 18px 0;
+  padding: 12px 16px;
+  background: #F0EAF1;
+  border-radius: 10px;
+  color: var(--mulberry);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Help and reminders */
+
+.document-help {
+  margin-top: 28px;
+  padding: 23px;
+  background: #F4EDF3;
+  border: 1px solid #E5D9E6;
+  border-radius: 14px;
+}
+
+.document-help h3 {
+  margin: 0 0 10px;
+  color: var(--mulberry);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.document-help p:last-child {
+  margin-bottom: 0;
+}
+
+.document-reminder {
+  margin-top: 20px;
+  padding: 18px 21px;
+  background: #FBF2F0;
+  border-left: 5px solid var(--reddish-brown);
+  border-radius: 0 12px 12px 0;
+  color: var(--deep-plum);
+}
+
+.document-reminder p {
+  margin: 0;
+}
+
+/* ==========================================
    HOW IT WORKS AND PRINCIPLES
 ========================================== */
 
@@ -881,6 +1153,10 @@ button:disabled {
   .hero {
     padding: 75px 0;
   }
+
+  .documents-container {
+    padding: 25px;
+  }
 }
 
 /* ==========================================
@@ -981,6 +1257,45 @@ button:disabled {
   #calculator-results,
   #calculator-result {
     padding: 20px;
+  }
+
+  /* Document Center mobile layout */
+
+  .documents-container {
+    padding: 16px;
+    border-radius: 15px;
+  }
+
+  .document-progress {
+    padding: 18px;
+  }
+
+  .document-group {
+    padding: 18px;
+  }
+
+  .document-group h3 {
+    font-size: 1.25rem;
+  }
+
+  .document-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .document-item select {
+    min-height: 48px;
+  }
+
+  .document-help {
+    padding: 18px;
+  }
+
+  .document-intro,
+  .document-reminder,
+  .document-privacy {
+    padding: 15px;
   }
 }
 

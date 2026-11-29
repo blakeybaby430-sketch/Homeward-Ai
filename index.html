@@ -7,7 +7,7 @@
 
   <meta
     name="description"
-    content="HOMEWARD AI helps individuals and families find housing resources, navigate assistance programs, and work toward stable permanent housing."
+    content="HOMEWARD AI helps individuals and families find housing resources, navigate assistance programs, prepare housing documents, and work toward stable permanent housing."
   >
 
   <meta name="theme-color" content="#F9F5F2">
@@ -44,6 +44,7 @@
         <a href="#assessment">Guided Assessment</a>
         <a href="#pathways">Exhaust Every Avenue</a>
         <a href="#calculator">Affordability</a>
+        <a href="#documents">Document Center</a>
         <a href="#about">About</a>
       </nav>
 
@@ -245,7 +246,6 @@
 
           <form id="affordability-form">
 
-            <!-- HOUSEHOLD -->
             <h3>Household Information</h3>
 
             <div class="calculator-grid">
@@ -280,7 +280,6 @@
             </div>
 
 
-            <!-- INCOME -->
             <h3>Monthly Household Income</h3>
 
             <p>
@@ -348,7 +347,6 @@
             </div>
 
 
-            <!-- EXPENSES -->
             <h3>Monthly Household Expenses</h3>
 
             <p>
@@ -401,7 +399,6 @@
             </div>
 
 
-            <!-- HOUSING COSTS -->
             <h3>Expected Housing Costs</h3>
 
             <div class="calculator-grid">
@@ -419,7 +416,6 @@
             </div>
 
 
-            <!-- MOVE-IN COSTS -->
             <h3>Estimated Move-In Costs</h3>
 
             <div class="calculator-grid">
@@ -459,6 +455,34 @@
 
           <div id="calculator-results" aria-live="polite">
             <p>Your affordability results will appear here.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- HOUSING DOCUMENT CENTER -->
+    <section id="documents" class="documents-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">GET APPLICATION-READY</p>
+
+          <h2>Housing Document Center</h2>
+
+          <p>
+            Understand which documents housing programs may request,
+            keep track of what you already have, and find practical
+            ways to replace documents that are missing.
+          </p>
+        </div>
+
+        <div class="documents-container">
+
+          <div id="document-center" aria-live="polite">
+            <p>Loading your housing document checklist...</p>
           </div>
 
         </div>
@@ -630,6 +654,7 @@
   <script src="finder.js"></script>
   <script src="assessment.js"></script>
   <script src="pathways.js"></script>
+  <script src="documents.js"></script>
 
 </body>
 </html>
